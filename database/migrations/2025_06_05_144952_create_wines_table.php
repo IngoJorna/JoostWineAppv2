@@ -21,14 +21,14 @@ return new class extends Migration
             $table->decimal('Price', 8, 2);
             $table->string('Shop');
             $table->string('Qualification');
-            $table->string('Kind');
-            $table->string('Type');
+            $table->enum('Kind', ['Red', 'White', 'Rose']);
+            $table->enum('Type', ['Standard', 'Dessert', 'Port', 'Sparkling']);
             $table->string('Size');
             $table->date('ShelfLifeStart');
             $table->date('ShelfLifeEnd');
             $table->string('Region');
             $table->string('Country');
-            $table->string('Storage');
+            $table->enum('Storage', ['Standard', 'Preserve', 'Archive']);
             $table->text('Comment')->nullable();
             $table->timestamps();
         });
