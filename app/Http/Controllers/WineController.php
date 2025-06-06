@@ -7,9 +7,57 @@ use Illuminate\Http\Request;
 
 class WineController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $wines = Wine::all();
+        $query = Wine::query();
+
+        // Apply filters if they exist
+        if ($request->filled('name')) {
+            $query->where('Name', 'like', '%' . $request->name . '%');
+        }
+
+        if ($request->filled('year')) {
+            $query->where('Year', $request->year);
+        }
+
+        if ($request->filled('kind')) {
+            $query->where('Kind', $request->kind);
+        }
+
+        if ($request->filled('type')) {
+            $query->where('Type', $request->type);
+        }
+
+        if ($request->filled('winery')) {
+            $query->where('Winery', 'like', '%' . $request->winery . '%');
+        }
+
+        if ($request->filled('grape')) {
+            $query->where('Grape', 'like', '%' . $request->grape . '%');
+        }
+
+        if ($request->filled('region')) {
+            $query->where('Region', 'like', '%' . $request->region . '%');
+        }
+
+        if ($request->filled('country')) {
+            $query->where('Country', 'like', '%' . $request->country . '%');
+        }
+
+        if ($request->filled('storage')) {
+            $query->where('Storage', $request->storage);
+        }
+
+        if ($request->filled('price_min')) {
+            $query->where('Price', '>=', $request->price_min);
+        }
+
+        if ($request->filled('price_max')) {
+            $query->where('Price', '<=', $request->price_max);
+        }
+
+        $wines = $query->get();
+
         return view('wines.index', compact('wines'));
     }
 

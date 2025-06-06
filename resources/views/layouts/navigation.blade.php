@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-[#1A1A1A] border-b border-gray-700">
+<nav x-data="{ open: false }" class="bg-[#1A1A1A] border-b border-gray-700 sticky top-0 z-50">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -8,6 +8,12 @@
                     <a href="{{ route('wines.index') }}">
                         <x-application-logo class="block h-9 w-auto fill-current text-gray-200" />
                     </a>
+                </div>
+
+                <!-- Search Bar - Mobile Only -->
+                <div class="flex-1 flex items-center px-4 sm:hidden">
+                    <input type="text" id="searchInput" placeholder="Search wines..." 
+                        class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-500">
                 </div>
             </div>
 
