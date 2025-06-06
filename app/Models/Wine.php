@@ -11,7 +11,6 @@ class Wine extends Model
 
     protected $table = 'wines';
     protected $primaryKey = 'WineId';
-    public $timestamps = true;
 
     protected $fillable = [
         'Name',
