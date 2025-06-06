@@ -61,4 +61,42 @@ class WineController extends Controller
             'quantity' => $wine->Quantity
         ]);
     }
+
+    public function show(Wine $wine)
+    {
+        return view('wines.show', compact('wine'));
+    }
+
+    public function edit(Wine $wine)
+    {
+        return view('wines.edit', compact('wine'));
+    }
+
+    public function update(Request $request, Wine $wine)
+    {
+        $validated = $request->validate([
+            'Name' => 'required|string|max:255',
+            'Year' => 'required|integer|min:1900|max:' . (date('Y') + 1),
+            'Quantity' => 'required|integer|min:0',
+            'Kind' => 'required|string|in:Red,White,Rose',
+            'Winery' => 'nullable|string|max:255',
+            'Grape' => 'nullable|string|max:255',
+            'Price' => 'nullable|numeric|min:0',
+            'Shop' => 'nullable|string|max:255',
+            'Qualification' => 'nullable|string|max:255',
+            'Type' => 'nullable|string|in:Standard,Dessert,Port,Sparkling',
+            'Size' => 'nullable|string|max:255',
+            'ShelfLifeStart' => 'nullable|date',
+            'ShelfLifeEnd' => 'nullable|date|after_or_equal:ShelfLifeStart',
+            'Region' => 'nullable|string|max:255',
+            'Country' => 'nullable|string|max:255',
+            'Storage' => 'nullable|string|in:Standard,Preserve,Archive',
+            'Comment' => 'nullable|string',
+        ]);
+
+        $wine->update($validated);
+
+        return redirect()->route('wines.show', $wine)
+            ->with('success', 'Wine updated successfully.');
+    }
 } 

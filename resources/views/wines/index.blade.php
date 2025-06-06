@@ -27,7 +27,11 @@
                     <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
                         <div class="flex justify-between items-center">
                             <div>
-                                <h2 class="text-2xl font-semibold text-white">{{ $wine->Name }}</h2>
+                                <h2 class="text-2xl font-semibold text-white">
+                                    <a href="{{ route('wines.show', $wine) }}" class="hover:text-gray-300 transition-colors duration-200">
+                                        {{ $wine->Name }}
+                                    </a>
+                                </h2>
                                 <div class="flex items-center mt-1 space-x-4">
                                     <p class="text-gray-300">{{ $wine->Year }}</p>
                                     <div class="flex items-center space-x-2">

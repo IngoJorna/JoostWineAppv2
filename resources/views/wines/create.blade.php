@@ -141,7 +141,7 @@
                             Cancel
                         </a>
                         <button type="submit"
-                            class="px-4 py-2 bg-[#2D2D2D] text-white rounded-lg hover:bg-[#3D3D3D] transition-colors duration-200">
+                            class="px-4 py-2 bg-[#4CAF50] text-white rounded-lg hover:bg-[#45a049] transition-colors duration-200">
                             Save Wine
                         </button>
                     </div>
