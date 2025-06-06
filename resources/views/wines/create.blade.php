@@ -1,10 +1,17 @@
 <x-app-layout>
     <div class="min-h-screen bg-[#1A1A1A]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="bg-[#2D2D2D] rounded-lg shadow-lg p-6">
+            <div class="bg-[#2D2D2D] rounded-lg shadow-lg p-6 relative">
+                <!-- Close Button -->
+                <button onclick="checkFormChanges()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
                 <h2 class="text-2xl font-semibold text-white mb-6">Add New Wine</h2>
 
-                <form action="{{ route('wines.store') }}" method="POST" class="space-y-6">
+                <form id="wineForm" action="{{ route('wines.store') }}" method="POST" class="space-y-6">
                     @csrf
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -142,4 +149,55 @@
             </div>
         </div>
     </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-[#2D2D2D] rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-semibold text-white mb-4">Discard Changes?</h3>
+            <p class="text-gray-300 mb-6">You have unsaved changes. Are you sure you want to leave this page? Your changes will be lost.</p>
+            <div class="flex justify-end space-x-4">
+                <button onclick="closeModal()" class="px-4 py-2 bg-[#3D3D3D] text-white rounded-lg hover:bg-[#4D4D4D] transition-colors duration-200">
+                    Cancel
+                </button>
+                <a href="{{ route('wines.index') }}" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200">
+                    Discard Changes
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for form change detection and modal -->
+    <script>
+        let formChanged = false;
+        const form = document.getElementById('wineForm');
+        const modal = document.getElementById('confirmationModal');
+
+        // Track form changes
+        form.addEventListener('input', () => {
+            formChanged = true;
+        });
+
+        // Check for changes before leaving
+        function checkFormChanges() {
+            if (formChanged) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                window.location.href = "{{ route('wines.index') }}";
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
 </x-app-layout> 
