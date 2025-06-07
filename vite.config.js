@@ -9,6 +9,9 @@ export default defineConfig({
         }),
     ],
     server: {
-        allowedHosts: ['4493-95-98-152-169.ngrok-free.app']
+        host: '0.0.0.0',
+        hmr: {
+            host: '192.168.20.201'
+        },
     }
 });
