@@ -8,7 +8,7 @@ Route::get('/', function () {
     if (auth()->check()) {
         return redirect()->route('wines.index');
     }
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::middleware('auth')->group(function () {

@@ -8,4 +8,7 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    server: {
+        allowedHosts: ['4493-95-98-152-169.ngrok-free.app']
+    }
 });
