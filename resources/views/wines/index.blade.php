@@ -3,7 +3,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <!-- Search Bar - Desktop Only -->
             <div class="hidden sm:block mb-6">
-                <input type="text" id="searchInput" placeholder="Search wines..." 
+                <input type="text" id="searchInputDesktop" placeholder="Search wines..." 
                     class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-500">
             </div>
 
@@ -227,12 +227,13 @@
         }
 
         // Search functionality
-        const searchInput = document.getElementById('searchInput');
+        const searchInputDesktop = document.getElementById('searchInputDesktop');
+        const searchInputMobile = document.getElementById('searchInput');
         const wineList = document.getElementById('wineList');
         const wineItems = document.querySelectorAll('.wine-item');
 
-        searchInput.addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
+        function handleSearch(searchTerm) {
+            searchTerm = searchTerm.toLowerCase();
             
             wineItems.forEach(item => {
                 const wineName = item.querySelector('h2').textContent.toLowerCase();
@@ -248,7 +249,19 @@
                     item.style.display = 'none';
                 }
             });
-        });
+        }
+
+        if (searchInputDesktop) {
+            searchInputDesktop.addEventListener('input', function(e) {
+                handleSearch(e.target.value);
+            });
+        }
+
+        if (searchInputMobile) {
+            searchInputMobile.addEventListener('input', function(e) {
+                handleSearch(e.target.value);
+            });
+        }
 
         // Draggable filter panel functionality
         const filterModal = document.getElementById('filterModal');
