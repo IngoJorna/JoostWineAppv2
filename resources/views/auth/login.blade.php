@@ -1,4 +1,4 @@
-A<x-guest-layout>
+<x-guest-layout>
     <div class="min-h-screen flex items-center justify-center bg-[#1A1A1A] py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-md w-full space-y-8 bg-[#2D2D2D] p-8 rounded-xl shadow-2xl">
             <div class="sm:mx-auto sm:w-full sm:max-w-md">
