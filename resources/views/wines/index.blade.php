@@ -221,117 +221,163 @@
                 </div>
             </div>
 
+            <!-- Filter Panel - Mobile Only -->
+            <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-left">
+                <div class="bg-[#722F37] p-4 max-h-[60vh] w-[calc(100vw-3rem)] overflow-y-auto rounded-2xl shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                            </svg>
+                            <span class="text-white font-semibold">Filters</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button onclick="resetFilters()" class="text-gray-200 hover:text-white text-sm">
+                                Clear Filters
+                            </button>
+                            <button onclick="closeFilterModal()" class="text-gray-200 hover:text-white">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-4">
+                        <!-- Basic Filters -->
+                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
+                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('basicFilters')">
+                                <span>Basic Filters</span>
+                                <svg class="w-5 h-5 transform transition-transform" id="basicFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="basicFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
+                                <div>
+                                    <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
+                                    <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+
+                                <div>
+                                    <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
+                                    <select name="kind" id="mobile_kind"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                        <option value="">All Kinds</option>
+                                        <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
+                                        <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
+                                        <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
+                                    <select name="type" id="mobile_type"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                        <option value="">All Types</option>
+                                        <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                        <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
+                                        <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Filters -->
+                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
+                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('locationFilters')">
+                                <span>Location</span>
+                                <svg class="w-5 h-5 transform transition-transform" id="locationFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="locationFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
+                                <div>
+                                    <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
+                                    <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+
+                                <div>
+                                    <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
+                                    <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+
+                                <div>
+                                    <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
+                                    <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Filters -->
+                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
+                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('additionalFilters')">
+                                <span>Additional Filters</span>
+                                <svg class="w-5 h-5 transform transition-transform" id="additionalFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="additionalFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
+                                <div>
+                                    <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
+                                    <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+
+                                <div>
+                                    <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
+                                    <select name="storage" id="mobile_storage"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                        <option value="">All Storage Types</option>
+                                        <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                        <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                        <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="mobile_price_min" class="block text-sm font-medium text-gray-300">Min Price</label>
+                                    <input type="number" name="price_min" id="mobile_price_min" value="{{ request('price_min') }}" step="0.01" min="0"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+
+                                <div>
+                                    <label for="mobile_price_max" class="block text-sm font-medium text-gray-300">Max Price</label>
+                                    <input type="number" name="price_max" id="mobile_price_max" value="{{ request('price_max') }}" step="0.01" min="0"
+                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
             <!-- Fixed Action Buttons -->
             <div class="fixed bottom-6 left-6 right-6 flex justify-between items-center z-40 md:hidden">
                 <!-- Filter Button -->
-                <button onclick="openFilterModal()" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center justify-center">
+                <button id="filterButton" onclick="openFilterModal()" 
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                     </svg>
                 </button>
 
                 <!-- Add Wine Button -->
-                <a href="{{ route('wines.create') }}" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center justify-center">
+                <a id="addWineButton" href="{{ route('wines.create') }}" 
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
                 </a>
             </div>
 
-            <!-- Filter Panel - Mobile Only -->
-            <div id="filterModal" class="fixed inset-x-0 bottom-0 transform translate-y-full transition-transform duration-300 ease-in-out z-50 sm:hidden">
-                <!-- Handle Bar -->
-                <div class="bg-[#3D3D3D] h-8 rounded-t-2xl flex items-center justify-center cursor-grab active:cursor-grabbing" id="filterHandle">
-                    <div class="w-12 h-1 bg-gray-500 rounded-full"></div>
-                </div>
-                <div class="bg-[#2D2D2D] p-6 max-h-[90vh] overflow-y-auto">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-xl font-semibold text-white">Filter Wines</h3>
-                        <button onclick="resetFilters()" class="text-gray-400 hover:text-white text-sm">
-                            Clear Filters
-                        </button>
-                    </div>
-
-                    <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-6">
-                        <!-- Basic Filters -->
-                        <div>
-                            <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
-                            <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
-                            <select name="kind" id="mobile_kind"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                <option value="">All Kinds</option>
-                                <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
-                                <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
-                                <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
-                            <select name="type" id="mobile_type"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                <option value="">All Types</option>
-                                <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
-                                <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
-                            </select>
-                        </div>
-
-                        <!-- Additional Filters -->
-                        <div>
-                            <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
-                            <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
-                            <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
-                            <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
-                            <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
-                            <select name="storage" id="mobile_storage"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                <option value="">All Storage Types</option>
-                                <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
-                                <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="mobile_price_min" class="block text-sm font-medium text-gray-300">Min Price</label>
-                            <input type="number" name="price_min" id="mobile_price_min" value="{{ request('price_min') }}" step="0.01" min="0"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-
-                        <div>
-                            <label for="mobile_price_max" class="block text-sm font-medium text-gray-300">Max Price</label>
-                            <input type="number" name="price_max" id="mobile_price_max" value="{{ request('price_max') }}" step="0.01" min="0"
-                                class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                        </div>
-                    </form>
+            <!-- Active Filters Summary -->
+            <div id="activeFiltersSummary" class="mb-4 p-4 bg-[#2D2D2D] rounded-lg hidden">
+                <h4 class="text-white font-medium mb-2">Active Filters:</h4>
+                <div id="activeFiltersList" class="flex flex-wrap gap-2">
                 </div>
             </div>
         </div>
@@ -488,65 +534,112 @@
             }
         }
 
-        // Draggable filter panel functionality
-        const filterModal = document.getElementById('filterModal');
-        const filterHandle = document.getElementById('filterHandle');
-        let startY;
-        let startHeight;
-
-        filterHandle.addEventListener('mousedown', initDrag);
-        filterHandle.addEventListener('touchstart', initDrag);
-
-        function initDrag(e) {
-            e.preventDefault();
-            startY = e.type === 'mousedown' ? e.clientY : e.touches[0].clientY;
-            startHeight = filterModal.offsetHeight;
-            
-            document.addEventListener('mousemove', drag);
-            document.addEventListener('touchmove', drag);
-            document.addEventListener('mouseup', stopDrag);
-            document.addEventListener('touchend', stopDrag);
+        function toggleFilterCategory(categoryId) {
+            const category = document.getElementById(categoryId);
+            const icon = document.getElementById(categoryId + 'Icon');
+            category.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
         }
 
-        function drag(e) {
-            const currentY = e.type === 'mousemove' ? e.clientY : e.touches[0].clientY;
-            const deltaY = startY - currentY;
-            const newHeight = startHeight + deltaY;
-            
-            // Limit the height between 200px and 90vh
-            const minHeight = 200;
-            const maxHeight = window.innerHeight * 0.9;
-            
-            if (newHeight >= minHeight && newHeight <= maxHeight) {
-                filterModal.style.height = `${newHeight}px`;
+        function updateActiveFiltersSummary() {
+            const summary = document.getElementById('activeFiltersSummary');
+            const list = document.getElementById('activeFiltersList');
+            const form = document.getElementById('mobileFilterForm');
+            const activeFilters = [];
+
+            // Get all form inputs
+            const inputs = form.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                if (input.value && input.value !== '') {
+                    const label = input.previousElementSibling?.textContent || input.name;
+                    activeFilters.push({
+                        name: label,
+                        value: input.value
+                    });
+                }
+            });
+
+            // Update summary visibility
+            if (activeFilters.length > 0) {
+                summary.classList.remove('hidden');
+                list.innerHTML = activeFilters.map(filter => `
+                    <span class="px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
+                        ${filter.name}: ${filter.value}
+                    </span>
+                `).join('');
+            } else {
+                summary.classList.add('hidden');
             }
-        }
-
-        function stopDrag() {
-            document.removeEventListener('mousemove', drag);
-            document.removeEventListener('touchmove', drag);
-            document.removeEventListener('mouseup', stopDrag);
-            document.removeEventListener('touchend', stopDrag);
         }
 
         function openFilterModal() {
             const modal = document.getElementById('filterModal');
-            modal.classList.remove('translate-y-full');
-            modal.style.height = 'auto';
+            const filterButton = document.getElementById('filterButton');
+            const addWineButton = document.getElementById('addWineButton');
+            const buttonRect = filterButton.getBoundingClientRect();
+            
+            // Position the modal at the filter button's position
+            modal.style.left = `${buttonRect.left}px`;
+            modal.style.bottom = `${window.innerHeight - buttonRect.bottom}px`;
+            
+            // Transform the filter button into the modal
+            filterButton.style.transform = 'scale(0)';
+            filterButton.style.opacity = '0';
+            filterButton.style.pointerEvents = 'none';
+            
+            // Hide add wine button
+            addWineButton.style.transform = 'translateX(100%)';
+            addWineButton.style.opacity = '0';
+            addWineButton.style.pointerEvents = 'none';
+            
+            // Show modal with animation
+            modal.classList.remove('scale-0', 'opacity-0');
+            modal.classList.add('scale-100', 'opacity-100');
+
+            // Add click outside listener
             document.addEventListener('click', handleClickOutside);
         }
 
         function handleClickOutside(e) {
             const modal = document.getElementById('filterModal');
-            const handle = document.getElementById('filterHandle');
-            const filterButton = document.querySelector('button[onclick="openFilterModal()"]');
+            const filterButton = document.getElementById('filterButton');
             
-            // Check if click is outside the modal and not on the filter button or handle
-            if (!modal.contains(e.target) && !filterButton.contains(e.target) && !handle.contains(e.target)) {
-                modal.classList.add('translate-y-full');
-                document.removeEventListener('click', handleClickOutside);
+            // Check if click is outside the modal and not on the filter button
+            if (!modal.contains(e.target) && !filterButton.contains(e.target)) {
+                closeFilterModal();
             }
         }
+
+        function closeFilterModal() {
+            const modal = document.getElementById('filterModal');
+            const filterButton = document.getElementById('filterButton');
+            const addWineButton = document.getElementById('addWineButton');
+            
+            // Hide modal with animation
+            modal.classList.remove('scale-100', 'opacity-100');
+            modal.classList.add('scale-0', 'opacity-0');
+            
+            // Transform the filter button back
+            filterButton.style.transform = 'scale(1)';
+            filterButton.style.opacity = '1';
+            filterButton.style.pointerEvents = 'auto';
+            
+            // Show add wine button
+            addWineButton.style.transform = 'translateX(0)';
+            addWineButton.style.opacity = '1';
+            addWineButton.style.pointerEvents = 'auto';
+            
+            // Remove click outside listener
+            document.removeEventListener('click', handleClickOutside);
+            
+            handleFilter(); // Apply filters when closing
+            updateActiveFiltersSummary(); // Update the summary
+        }
+
+        // Initialize active filters summary
+        document.addEventListener('DOMContentLoaded', function() {
+            updateActiveFiltersSummary();
+        });
     </script>
     @endpush
 </x-app-layout> 
