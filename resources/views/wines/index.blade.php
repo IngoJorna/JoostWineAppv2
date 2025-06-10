@@ -26,7 +26,7 @@
             <div class="hidden sm:flex space-x-6">
                 <!-- Filters Sidebar -->
                 <div class="w-80 flex-shrink-0">
-                    <div class="bg-[#2D2D2D] rounded-lg p-6 sticky top-24">
+                    <div class="bg-[#2D2D2D] rounded-lg shadow-lg p-6 sticky top-24">
                         <div class="flex justify-between items-center mb-6">
                             <h3 class="text-xl font-semibold text-white">Filters</h3>
                             <button onclick="resetFilters()" class="text-gray-400 hover:text-white text-sm">
@@ -117,6 +117,15 @@
 
                 <!-- Wine List -->
                 <div class="flex-1">
+                    <!-- Active Filters Tags -->
+                    <div class="flex items-center gap-2 mb-4">
+                        <div id="activeFiltersList" class="flex flex-wrap gap-2">
+                        </div>
+                        <button onclick="resetFilters()" class="text-gray-400 hover:text-white text-sm whitespace-nowrap hidden" id="clearFiltersButton">
+                            Clear Filters
+                        </button>
+                    </div>
+
                     <div class="space-y-6" id="wineList">
                         @foreach($wines as $wine)
                             <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
@@ -175,7 +184,16 @@
 
             <!-- Mobile Layout -->
             <div class="sm:hidden">
-                <div class="space-y-6" id="wineList">
+                <!-- Active Filters Tags -->
+                <div class="flex items-center gap-2 mb-4">
+                    <div id="mobileActiveFiltersList" class="flex flex-wrap gap-2">
+                    </div>
+                    <button onclick="resetFilters()" class="text-gray-400 hover:text-white text-sm whitespace-nowrap hidden" id="mobileClearFiltersButton">
+                        Clear Filters
+                    </button>
+                </div>
+
+                <div class="space-y-6" id="mobileWineList">
                     @foreach($wines as $wine)
                         <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
                             <div class="flex justify-between items-center">
@@ -232,9 +250,6 @@
                             <span class="text-white font-semibold">Filters</span>
                         </div>
                         <div class="flex items-center space-x-4">
-                            <button onclick="resetFilters()" class="text-gray-200 hover:text-white text-sm">
-                                Clear Filters
-                            </button>
                             <button onclick="closeFilterModal()" class="text-gray-200 hover:text-white">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -373,13 +388,6 @@
                     </svg>
                 </a>
             </div>
-
-            <!-- Active Filters Summary -->
-            <div id="activeFiltersSummary" class="mb-4 p-4 bg-[#2D2D2D] rounded-lg hidden">
-                <h4 class="text-white font-medium mb-2">Active Filters:</h4>
-                <div id="activeFiltersList" class="flex flex-wrap gap-2">
-                </div>
-            </div>
         </div>
     </div>
 
@@ -506,32 +514,34 @@
 
         function resetFilters() {
             // Clear desktop filters
-            const form = document.getElementById('filterForm');
-            if (form) {
-                // Reset all inputs
-                form.querySelectorAll('input').forEach(input => {
-                    input.value = '';
+            const desktopForm = document.getElementById('filterForm');
+            if (desktopForm) {
+                const inputs = desktopForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    if (input.type === 'checkbox') {
+                        input.checked = false;
+                    } else {
+                        input.value = '';
+                    }
                 });
-                // Reset all selects to first option (usually "All")
-                form.querySelectorAll('select').forEach(select => {
-                    select.selectedIndex = 0;
-                });
-                handleFilter(); // Update the list immediately
             }
 
             // Clear mobile filters
             const mobileForm = document.getElementById('mobileFilterForm');
             if (mobileForm) {
-                // Reset all inputs
-                mobileForm.querySelectorAll('input').forEach(input => {
-                    input.value = '';
+                const inputs = mobileForm.querySelectorAll('input, select');
+                inputs.forEach(input => {
+                    if (input.type === 'checkbox') {
+                        input.checked = false;
+                    } else {
+                        input.value = '';
+                    }
                 });
-                // Reset all selects to first option (usually "All")
-                mobileForm.querySelectorAll('select').forEach(select => {
-                    select.selectedIndex = 0;
-                });
-                handleFilter(); // Update the list immediately
             }
+
+            // Trigger filter update
+            handleFilter();
+            updateActiveFiltersSummary();
         }
 
         function toggleFilterCategory(categoryId) {
@@ -542,8 +552,10 @@
         }
 
         function updateActiveFiltersSummary() {
-            const summary = document.getElementById('activeFiltersSummary');
-            const list = document.getElementById('activeFiltersList');
+            const desktopList = document.getElementById('activeFiltersList');
+            const mobileList = document.getElementById('mobileActiveFiltersList');
+            const clearFiltersButton = document.getElementById('clearFiltersButton');
+            const mobileClearFiltersButton = document.getElementById('mobileClearFiltersButton');
             const form = document.getElementById('mobileFilterForm');
             const activeFilters = [];
 
@@ -554,21 +566,43 @@
                     const label = input.previousElementSibling?.textContent || input.name;
                     activeFilters.push({
                         name: label,
-                        value: input.value
+                        value: input.value,
+                        input: input
                     });
                 }
             });
 
-            // Update summary visibility
+            // Update filter tags
+            const filterTags = activeFilters.map(filter => `
+                <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
+                    <span>${filter.name}: ${filter.value}</span>
+                    <button onclick="removeFilter('${filter.input.id}')" class="text-gray-400 hover:text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+
+            desktopList.innerHTML = filterTags;
+            mobileList.innerHTML = filterTags;
+
+            // Show/hide clear filters button based on active filters
             if (activeFilters.length > 0) {
-                summary.classList.remove('hidden');
-                list.innerHTML = activeFilters.map(filter => `
-                    <span class="px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
-                        ${filter.name}: ${filter.value}
-                    </span>
-                `).join('');
+                clearFiltersButton.classList.remove('hidden');
+                mobileClearFiltersButton.classList.remove('hidden');
             } else {
-                summary.classList.add('hidden');
+                clearFiltersButton.classList.add('hidden');
+                mobileClearFiltersButton.classList.add('hidden');
+            }
+        }
+
+        function removeFilter(inputId) {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.value = '';
+                handleFilter();
+                updateActiveFiltersSummary();
             }
         }
 
@@ -600,13 +634,14 @@
             document.addEventListener('click', handleClickOutside);
         }
 
-        function handleClickOutside(e) {
-            const modal = document.getElementById('filterModal');
+        function handleClickOutside(event) {
+            const filterPanel = document.getElementById('mobileFilterPanel');
             const filterButton = document.getElementById('filterButton');
             
-            // Check if click is outside the modal and not on the filter button
-            if (!modal.contains(e.target) && !filterButton.contains(e.target)) {
-                closeFilterModal();
+            if (filterPanel && filterButton && 
+                !filterPanel.contains(event.target) && 
+                !filterButton.contains(event.target)) {
+                closeFilter();
             }
         }
 
@@ -638,6 +673,92 @@
 
         // Initialize active filters summary
         document.addEventListener('DOMContentLoaded', function() {
+            updateActiveFiltersSummary();
+        });
+
+        function closeFilter() {
+            const filterPanel = document.getElementById('mobileFilterPanel');
+            const filterButton = document.getElementById('filterButton');
+            
+            // Only proceed if both elements exist
+            if (filterPanel && filterButton) {
+                // Remove active class from button
+                filterButton.classList.remove('active');
+                
+                // Hide the panel with animation
+                filterPanel.classList.remove('translate-y-0', 'opacity-100');
+                filterPanel.classList.add('translate-y-full', 'opacity-0');
+                
+                // Remove click outside listener
+                document.removeEventListener('click', handleClickOutside);
+            }
+        }
+
+        function handleFilter() {
+            const form = document.getElementById('mobileFilterForm');
+            if (!form) return;
+            
+            const formData = new FormData(form);
+            const queryString = new URLSearchParams(formData).toString();
+            
+            // Show loading state
+            const wineList = document.getElementById('mobileWineList');
+            if (!wineList) return;
+            
+            wineList.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div></div>';
+            
+            // Fetch filtered results
+            fetch(`/wines?${queryString}`, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.text())
+            .then(html => {
+                // Create a temporary div to parse the HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+                
+                // Extract only the wine list content
+                const wineListContent = tempDiv.querySelector('#mobileWineList');
+                if (wineListContent) {
+                    wineList.innerHTML = wineListContent.innerHTML;
+                }
+                
+                // Close the filter panel
+                closeFilter();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                wineList.innerHTML = '<div class="text-center py-8 text-red-500">Error loading wines</div>';
+            });
+        }
+
+        // Add event listeners to all filter inputs
+        function addFilterListeners() {
+            const filterInputs = document.querySelectorAll('#mobileFilterForm input, #mobileFilterForm select');
+            if (filterInputs.length === 0) return;
+            
+            filterInputs.forEach(input => {
+                // Remove change event and add input event for instant filtering
+                input.addEventListener('input', () => {
+                    handleFilter();
+                    updateActiveFiltersSummary();
+                });
+                
+                // For select elements, we still need the change event
+                if (input.tagName === 'SELECT') {
+                    input.addEventListener('change', () => {
+                        handleFilter();
+                        updateActiveFiltersSummary();
+                    });
+                }
+            });
+        }
+
+        // Initialize filter listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            addFilterListeners();
             updateActiveFiltersSummary();
         });
     </script>
