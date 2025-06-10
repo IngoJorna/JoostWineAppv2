@@ -849,6 +849,29 @@
         }
         addDesktopFilterListeners();
 
+        // Mobile Search functionality
+        const searchInputMobile = document.getElementById('searchInput');
+        if (searchInputMobile) {
+            searchInputMobile.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const mobileWineItems = document.querySelectorAll('#mobileWineList .wine-item');
+                
+                mobileWineItems.forEach(item => {
+                    const wineName = item.querySelector('h2').textContent.toLowerCase();
+                    const matchesSearch = searchTerm === '' || 
+                        wineName.includes(searchTerm) || 
+                        item.dataset.year?.toLowerCase().includes(searchTerm) || 
+                        item.dataset.kind?.toLowerCase().includes(searchTerm) ||
+                        item.dataset.winery?.toLowerCase().includes(searchTerm) ||
+                        item.dataset.grape?.toLowerCase().includes(searchTerm) ||
+                        item.dataset.region?.toLowerCase().includes(searchTerm) ||
+                        item.dataset.country?.toLowerCase().includes(searchTerm);
+                    
+                    item.style.display = matchesSearch ? '' : 'none';
+                });
+            });
+        }
+
         function resetFilters() {
             // Clear desktop filters
             const desktopForm = document.getElementById('filterForm');
@@ -1278,7 +1301,7 @@
             <div class="flex flex-col items-center w-full">
                 <div class="flex items-center justify-center w-16 h-16 rounded-full bg-red-700/20 mb-4">
                     <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9z" />
                     </svg>
                 </div>
                 <h3 class="text-2xl font-bold text-white mb-2 text-center">Delete Wine?</h3>
