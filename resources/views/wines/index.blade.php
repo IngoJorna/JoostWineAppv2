@@ -177,34 +177,34 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
+                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out max-h-0">
                                     <div class="grid grid-cols-2 gap-4 text-sm">
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Type</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Type</span>
                                             <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
                                         </div>
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Storage</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
                                             <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                         </div>
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Winery</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
                                             <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                         </div>
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Grape</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
                                             <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
                                         </div>
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Region</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Region</span>
                                             <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                         </div>
-                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Country</span>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Country</span>
                                             <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                         </div>
-                                        <div class="col-span-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                            <span class="block font-semibold text-gray-200 mb-1">Comment</span>
+                                        <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
                                             <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                         </div>
                                     </div>
@@ -268,34 +268,34 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
+                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out max-h-0">
                                 <div class="grid grid-cols-2 gap-4 text-sm">
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Type</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Type</span>
                                         <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
                                     </div>
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Storage</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
                                         <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                     </div>
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Winery</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
                                         <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                     </div>
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Grape</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
                                         <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
                                     </div>
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Region</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Region</span>
                                         <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                     </div>
-                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Country</span>
+                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Country</span>
                                         <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                     </div>
-                                    <div class="col-span-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
-                                        <span class="block font-semibold text-gray-200 mb-1">Comment</span>
+                                    <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                        <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
                                         <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                     </div>
                                 </div>
@@ -586,10 +586,21 @@
             
             if (details.classList.contains('hidden')) {
                 details.classList.remove('hidden');
+                // Force a reflow
+                details.offsetHeight;
+                details.classList.remove('max-h-0');
+                details.classList.add('max-h-[1000px]');
                 arrow.style.transform = 'rotate(180deg)';
             } else {
-                details.classList.add('hidden');
+                details.classList.remove('max-h-[1000px]');
+                details.classList.add('max-h-0');
                 arrow.style.transform = 'rotate(0deg)';
+                // Wait for the animation to complete before hiding
+                setTimeout(() => {
+                    if (details.classList.contains('max-h-0')) {
+                        details.classList.add('hidden');
+                    }
+                }, 300);
             }
         }
 
