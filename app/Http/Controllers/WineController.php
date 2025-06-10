@@ -99,13 +99,22 @@ class WineController extends Controller
             'quantity' => 'required|integer|min:0'
         ]);
 
+        if ($request->quantity == 0) {
+            $wine->delete();
+            return response()->json([
+                'success' => true,
+                'deleted' => true
+            ]);
+        }
+
         $wine->update([
             'Quantity' => $request->quantity
         ]);
 
         return response()->json([
             'success' => true,
-            'quantity' => $wine->Quantity
+            'quantity' => $wine->Quantity,
+            'deleted' => false
         ]);
     }
 

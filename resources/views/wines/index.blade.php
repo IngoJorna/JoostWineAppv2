@@ -675,12 +675,41 @@
             });
         }
 
+        // Modal for zero-quantity warning
+        let pendingWineId = null;
+        let pendingNewQuantity = null;
+        function showZeroQuantityModal(wineId, newQuantity) {
+            pendingWineId = wineId;
+            pendingNewQuantity = newQuantity;
+            document.getElementById('zeroQuantityModal').classList.remove('hidden');
+        }
+        function hideZeroQuantityModal() {
+            document.getElementById('zeroQuantityModal').classList.add('hidden');
+            pendingWineId = null;
+            pendingNewQuantity = null;
+        }
+        function confirmZeroQuantity() {
+            if (pendingWineId !== null && pendingNewQuantity !== null) {
+                actuallyUpdateQuantity(pendingWineId, pendingNewQuantity);
+            }
+            hideZeroQuantityModal();
+        }
+
         function updateQuantity(wineId, change) {
             const desktopQuantityElement = document.getElementById(`quantity-${wineId}`);
             const mobileQuantityElement = document.querySelector(`#mobileWineList #quantity-${wineId}`);
             const currentQuantity = parseInt(desktopQuantityElement.textContent);
             const newQuantity = Math.max(0, currentQuantity + change);
+            if (newQuantity === 0) {
+                showZeroQuantityModal(wineId, newQuantity);
+                return;
+            }
+            actuallyUpdateQuantity(wineId, newQuantity);
+        }
 
+        function actuallyUpdateQuantity(wineId, newQuantity) {
+            const desktopQuantityElement = document.getElementById(`quantity-${wineId}`);
+            const mobileQuantityElement = document.querySelector(`#mobileWineList #quantity-${wineId}`);
             fetch(`/wines/${wineId}/quantity`, {
                 method: 'PATCH',
                 headers: {
@@ -694,9 +723,19 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    desktopQuantityElement.textContent = data.quantity;
-                    if (mobileQuantityElement) {
-                        mobileQuantityElement.textContent = data.quantity;
+                    if (data.deleted) {
+                        // Remove wine from DOM
+                        const wineItem = desktopQuantityElement.closest('.wine-item');
+                        if (wineItem) wineItem.remove();
+                        if (mobileQuantityElement) {
+                            const mobileWineItem = mobileQuantityElement.closest('.wine-item');
+                            if (mobileWineItem) mobileWineItem.remove();
+                        }
+                    } else {
+                        desktopQuantityElement.textContent = data.quantity;
+                        if (mobileQuantityElement) {
+                            mobileQuantityElement.textContent = data.quantity;
+                        }
                     }
                 }
             })
@@ -1215,4 +1254,28 @@
         });
     </script>
     @endpush
+
+    <!-- Zero Quantity Warning Modal -->
+    <div id="zeroQuantityModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
+        <div class="bg-[#2D2D2D] rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 flex flex-col items-center border border-red-700 relative animate-fade-in"
+             style="box-shadow: 0 10px 40px 0 rgba(0,0,0,0.5);">
+            <div class="flex flex-col items-center w-full">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-red-700/20 mb-4">
+                    <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2 text-center">Delete Wine?</h3>
+                <p class="text-gray-300 mb-6 text-center text-base sm:text-lg">Setting the quantity to <span class="font-semibold text-red-400">0</span> will <span class="font-semibold text-red-400">delete</span> this wine from your collection.<br>Are you sure you want to continue?</p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-end gap-3 w-full mt-2">
+                <button onclick="hideZeroQuantityModal()" class="px-5 py-2 bg-[#3D3D3D] text-white rounded-lg hover:bg-[#4D4D4D] transition-colors duration-200 w-full sm:w-auto">
+                    Cancel
+                </button>
+                <button onclick="confirmZeroQuantity()" class="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200 w-full sm:w-auto">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
 </x-app-layout> 
