@@ -138,19 +138,17 @@
                                 data-country="{{ $wine->Country }}"
                                 data-storage="{{ $wine->Storage }}"
                                 data-price="{{ $wine->Price }}">
-                                <div class="flex justify-between items-center">
+                                <div class="flex justify-between items-center cursor-pointer" onclick="toggleWineDetails(this)">
                                     <div>
                                         <h2 class="text-2xl font-semibold text-white">
-                                            <a href="{{ route('wines.show', $wine) }}" class="hover:text-gray-300 transition-colors duration-200">
-                                                {{ $wine->Name }}
-                                            </a>
+                                            {{ $wine->Name }}
                                         </h2>
                                         <div class="flex items-center mt-1 space-x-4">
                                             <p class="text-gray-300">{{ $wine->Year }}</p>
                                             <div class="w-px h-4 bg-gray-600"></div>
                                             <div class="flex items-center space-x-2">
                                                 <button 
-                                                    onclick="updateQuantity({{ $wine->WineId }}, -1)"
+                                                    onclick="event.stopPropagation(); updateQuantity({{ $wine->WineId }}, -1)"
                                                     class="text-gray-300 hover:text-white bg-[#3D3D3D] rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-200">
                                                     -
                                                 </button>
@@ -158,7 +156,7 @@
                                                     {{ $wine->Quantity }}
                                                 </span>
                                                 <button 
-                                                    onclick="updateQuantity({{ $wine->WineId }}, 1)"
+                                                    onclick="event.stopPropagation(); updateQuantity({{ $wine->WineId }}, 1)"
                                                     class="text-gray-300 hover:text-white bg-[#3D3D3D] rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-200">
                                                     +
                                                 </button>
@@ -166,7 +164,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="text-right">
+                                    <div class="flex items-center space-x-4">
                                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
                                             @if($wine->Kind === 'Red') bg-red-900/50 text-red-200
                                             @elseif($wine->Kind === 'White') bg-yellow-900/50 text-yellow-200
@@ -174,6 +172,41 @@
                                             @endif">
                                             {{ $wine->Kind }}
                                         </span>
+                                        <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <p class="text-sm text-gray-400">Type</p>
+                                            <p class="text-white">{{ $wine->Type }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Winery</p>
+                                            <p class="text-white">{{ $wine->Winery }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Grape</p>
+                                            <p class="text-white">{{ $wine->Grape }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Region</p>
+                                            <p class="text-white">{{ $wine->Region }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Country</p>
+                                            <p class="text-white">{{ $wine->Country }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Storage</p>
+                                            <p class="text-white">{{ $wine->Storage }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-400">Price</p>
+                                            <p class="text-white">€{{ number_format($wine->Price, 2) }}</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -195,20 +228,18 @@
 
                 <div class="space-y-6" id="mobileWineList">
                     @foreach($wines as $wine)
-                        <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
-                            <div class="flex justify-between items-center">
+                        <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl opacity-0 translate-y-4 animate-fade-in-up">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleWineDetails(this)">
                                 <div>
                                     <h2 class="text-2xl font-semibold text-white">
-                                        <a href="{{ route('wines.show', $wine) }}" class="hover:text-gray-300 transition-colors duration-200">
-                                            {{ $wine->Name }}
-                                        </a>
+                                        {{ $wine->Name }}
                                     </h2>
                                     <div class="flex items-center mt-1 space-x-4">
                                         <p class="text-gray-300">{{ $wine->Year }}</p>
                                         <div class="w-px h-4 bg-gray-600"></div>
                                         <div class="flex items-center space-x-2">
                                             <button 
-                                                onclick="updateQuantity({{ $wine->WineId }}, -1)"
+                                                onclick="event.stopPropagation(); updateQuantity({{ $wine->WineId }}, -1)"
                                                 class="text-gray-300 hover:text-white bg-[#3D3D3D] rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-200">
                                                 -
                                             </button>
@@ -216,7 +247,7 @@
                                                 {{ $wine->Quantity }}
                                             </span>
                                             <button 
-                                                onclick="updateQuantity({{ $wine->WineId }}, 1)"
+                                                onclick="event.stopPropagation(); updateQuantity({{ $wine->WineId }}, 1)"
                                                 class="text-gray-300 hover:text-white bg-[#3D3D3D] rounded-full w-6 h-6 flex items-center justify-center transition-colors duration-200">
                                                 +
                                             </button>
@@ -224,7 +255,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="text-right">
+                                <div class="flex items-center space-x-4">
                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
                                         @if($wine->Kind === 'Red') bg-red-900/50 text-red-200
                                         @elseif($wine->Kind === 'White') bg-yellow-900/50 text-yellow-200
@@ -232,6 +263,41 @@
                                         @endif">
                                         {{ $wine->Kind }}
                                     </span>
+                                    <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <p class="text-sm text-gray-400">Type</p>
+                                        <p class="text-white">{{ $wine->Type }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Winery</p>
+                                        <p class="text-white">{{ $wine->Winery }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Grape</p>
+                                        <p class="text-white">{{ $wine->Grape }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Region</p>
+                                        <p class="text-white">{{ $wine->Region }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Country</p>
+                                        <p class="text-white">{{ $wine->Country }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Storage</p>
+                                        <p class="text-white">{{ $wine->Storage }}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-400">Price</p>
+                                        <p class="text-white">€{{ number_format($wine->Price, 2) }}</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -380,6 +446,91 @@
 
     @push('scripts')
     <script>
+        // Add this at the beginning of your script section
+        function toggleWineDetails(element) {
+            const details = element.nextElementSibling;
+            const arrow = element.querySelector('svg');
+            
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                details.classList.add('hidden');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Function to initialize animations
+        function initializeAnimations() {
+            const wineItems = document.querySelectorAll('#mobileWineList .wine-item');
+            wineItems.forEach(item => {
+                observer.observe(item);
+            });
+        }
+
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnimations();
+            addFilterListeners();
+            updateActiveFiltersSummary();
+        });
+
+        // Modify the handleFilter function to reinitialize animations after new content is loaded
+        function handleFilter() {
+            const form = document.getElementById('mobileFilterForm');
+            if (!form) return;
+            
+            const formData = new FormData(form);
+            const queryString = new URLSearchParams(formData).toString();
+            
+            // Show loading state
+            const wineList = document.getElementById('mobileWineList');
+            if (!wineList) return;
+            
+            wineList.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div></div>';
+            
+            // Fetch filtered results
+            fetch(`/wines?${queryString}`, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.text())
+            .then(html => {
+                // Create a temporary div to parse the HTML
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+                
+                // Extract only the wine list content
+                const wineListContent = tempDiv.querySelector('#mobileWineList');
+                if (wineListContent) {
+                    wineList.innerHTML = wineListContent.innerHTML;
+                    // Reinitialize animations for new content
+                    initializeAnimations();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                wineList.innerHTML = '<div class="text-center py-8 text-red-500">Error loading wines</div>';
+            });
+        }
+
         function updateQuantity(wineId, change) {
             const quantityElement = document.getElementById(`quantity-${wineId}`);
             const currentQuantity = parseInt(quantityElement.textContent);
@@ -798,43 +949,6 @@
             updateActiveFiltersSummary();
         });
 
-        function handleFilter() {
-            const form = document.getElementById('mobileFilterForm');
-            if (!form) return;
-            
-            const formData = new FormData(form);
-            const queryString = new URLSearchParams(formData).toString();
-            
-            // Show loading state
-            const wineList = document.getElementById('mobileWineList');
-            if (!wineList) return;
-            
-            wineList.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div></div>';
-            
-            // Fetch filtered results
-            fetch(`/wines?${queryString}`, {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(response => response.text())
-            .then(html => {
-                // Create a temporary div to parse the HTML
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = html;
-                
-                // Extract only the wine list content
-                const wineListContent = tempDiv.querySelector('#mobileWineList');
-                if (wineListContent) {
-                    wineList.innerHTML = wineListContent.innerHTML;
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                wineList.innerHTML = '<div class="text-center py-8 text-red-500">Error loading wines</div>';
-            });
-        }
-
         // Add event listeners to all filter inputs
         function addFilterListeners() {
             const filterInputs = document.querySelectorAll('#mobileFilterForm input, #mobileFilterForm select');
@@ -856,12 +970,6 @@
                 }
             });
         }
-
-        // Initialize filter listeners
-        document.addEventListener('DOMContentLoaded', function() {
-            addFilterListeners();
-            updateActiveFiltersSummary();
-        });
     </script>
     @endpush
 </x-app-layout> 
