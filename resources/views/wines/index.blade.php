@@ -241,7 +241,7 @@
 
             <!-- Filter Panel - Mobile Only -->
             <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-left">
-                <div class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl">
+                <div id="filterPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none">
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center space-x-2">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -583,11 +583,78 @@
             }
         }
 
+        // Add these new functions for panel dragging
+        let isDragging = false;
+        let startY;
+        let startTranslateY;
+        let currentTranslateY = 0;
+        const filterPanel = document.getElementById('filterPanel');
+        const filterModal = document.getElementById('filterModal');
+
+        // Define snap positions
+        const SNAP_POSITIONS = {
+            BOTTOM: 0,
+            MIDDLE: -window.innerHeight * 0.4
+        };
+
+        function initDrag() {
+            if (!filterPanel) return;
+
+            filterPanel.addEventListener('touchstart', handleTouchStart, { passive: false });
+            filterPanel.addEventListener('touchmove', handleTouchMove, { passive: false });
+            filterPanel.addEventListener('touchend', handleTouchEnd);
+        }
+
+        function handleTouchStart(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            
+            isDragging = true;
+            startY = e.touches[0].clientY;
+            startTranslateY = currentTranslateY;
+            filterPanel.style.transition = 'none';
+        }
+
+        function handleTouchMove(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+
+            const currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            currentTranslateY = Math.min(Math.max(startTranslateY + diff, SNAP_POSITIONS.MIDDLE), SNAP_POSITIONS.BOTTOM);
+            
+            filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+        }
+
+        function handleTouchEnd() {
+            isDragging = false;
+            filterPanel.style.transition = 'transform 0.3s ease-out';
+            
+            // Calculate which snap position is closest
+            const distances = {
+                bottom: Math.abs(currentTranslateY - SNAP_POSITIONS.BOTTOM),
+                middle: Math.abs(currentTranslateY - SNAP_POSITIONS.MIDDLE)
+            };
+
+            // Find the closest snap position
+            const closestPosition = Object.entries(distances).reduce((a, b) => a[1] < b[1] ? a : b)[0];
+            
+            // Snap to the closest position
+            currentTranslateY = closestPosition === 'middle' ? SNAP_POSITIONS.MIDDLE : SNAP_POSITIONS.BOTTOM;
+            
+            filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+        }
+
         function openFilterModal() {
             const modal = document.getElementById('filterModal');
             const filterButton = document.getElementById('filterButton');
             const addWineButton = document.getElementById('addWineButton');
             const buttonRect = filterButton.getBoundingClientRect();
+            
+            // Reset transform to bottom position
+            currentTranslateY = SNAP_POSITIONS.BOTTOM;
+            if (filterPanel) {
+                filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+            }
             
             // Position the modal at the filter button's position
             modal.style.left = `${buttonRect.left}px`;
@@ -606,6 +673,9 @@
             // Show modal with animation
             modal.classList.remove('scale-0', 'opacity-0');
             modal.classList.add('scale-100', 'opacity-100');
+
+            // Initialize drag functionality
+            initDrag();
 
             // Add click outside listener
             document.addEventListener('click', handleClickOutside);
@@ -627,6 +697,12 @@
             const filterButton = document.getElementById('filterButton');
             const addWineButton = document.getElementById('addWineButton');
             
+            // Reset transform to bottom position
+            currentTranslateY = SNAP_POSITIONS.BOTTOM;
+            if (filterPanel) {
+                filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+            }
+            
             // Hide modal with animation
             modal.classList.remove('scale-100', 'opacity-100');
             modal.classList.add('scale-0', 'opacity-0');
@@ -643,9 +719,6 @@
             
             // Remove click outside listener
             document.removeEventListener('click', handleClickOutside);
-            
-            handleFilter(); // Apply filters when closing
-            updateActiveFiltersSummary(); // Update the summary
         }
 
         // Initialize active filters summary
