@@ -241,7 +241,7 @@
 
             <!-- Filter Panel - Mobile Only -->
             <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-left">
-                <div class="bg-[#722F37] p-4 max-h-[60vh] w-[calc(100vw-3rem)] overflow-y-auto rounded-2xl shadow-2xl">
+                <div class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl">
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center space-x-2">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -259,110 +259,90 @@
                     </div>
 
                     <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-4">
-                        <!-- Basic Filters -->
-                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
-                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('basicFilters')">
-                                <span>Basic Filters</span>
-                                <svg class="w-5 h-5 transform transition-transform" id="basicFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                </svg>
-                            </button>
-                            <div id="basicFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
-                                <div>
-                                    <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
-                                    <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                </div>
-
-                                <div>
-                                    <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
-                                    <select name="kind" id="mobile_kind"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                        <option value="">All Kinds</option>
-                                        <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
-                                        <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
-                                        <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
-                                    <select name="type" id="mobile_type"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                        <option value="">All Types</option>
-                                        <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                        <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
-                                        <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
-                                    </select>
-                                </div>
+                        <!-- Grid Layout for Filters -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Year -->
+                            <div>
+                                <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
+                                <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
                             </div>
-                        </div>
 
-                        <!-- Location Filters -->
-                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
-                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('locationFilters')">
-                                <span>Location</span>
-                                <svg class="w-5 h-5 transform transition-transform" id="locationFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                </svg>
-                            </button>
-                            <div id="locationFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
-                                <div>
-                                    <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
-                                    <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                </div>
-
-                                <div>
-                                    <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
-                                    <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                </div>
-
-                                <div>
-                                    <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
-                                    <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                </div>
+                            <!-- Kind -->
+                            <div>
+                                <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
+                                <select name="kind" id="mobile_kind"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                    <option value="">All Kinds</option>
+                                    <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
+                                    <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
+                                    <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
+                                </select>
                             </div>
-                        </div>
 
-                        <!-- Additional Filters -->
-                        <div class="border border-[#8B3A44] rounded-lg overflow-hidden">
-                            <button type="button" class="w-full px-3 py-2 text-left text-white bg-[#8B3A44] flex justify-between items-center" onclick="toggleFilterCategory('additionalFilters')">
-                                <span>Additional Filters</span>
-                                <svg class="w-5 h-5 transform transition-transform" id="additionalFiltersIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                                </svg>
-                            </button>
-                            <div id="additionalFilters" class="hidden p-3 space-y-3 bg-[#722F37]">
-                                <div>
-                                    <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
-                                    <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                </div>
+                            <!-- Type -->
+                            <div>
+                                <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
+                                <select name="type" id="mobile_type"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                    <option value="">All Types</option>
+                                    <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                    <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
+                                    <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
+                                </select>
+                            </div>
 
-                                <div>
-                                    <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
-                                    <select name="storage" id="mobile_storage"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                        <option value="">All Storage Types</option>
-                                        <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                        <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
-                                        <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
-                                    </select>
-                                </div>
+                            <!-- Storage -->
+                            <div>
+                                <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
+                                <select name="storage" id="mobile_storage"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                    <option value="">All Storage</option>
+                                    <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                    <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                    <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                </select>
+                            </div>
 
+                            <!-- Winery -->
+                            <div>
+                                <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
+                                <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                            </div>
+
+                            <!-- Grape -->
+                            <div>
+                                <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
+                                <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                            </div>
+
+                            <!-- Region -->
+                            <div>
+                                <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
+                                <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                            </div>
+
+                            <!-- Country -->
+                            <div>
+                                <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
+                                <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
+                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                            </div>
+
+                            <!-- Price Range -->
+                            <div class="col-span-2 grid grid-cols-2 gap-3">
                                 <div>
                                     <label for="mobile_price_min" class="block text-sm font-medium text-gray-300">Min Price</label>
                                     <input type="number" name="price_min" id="mobile_price_min" value="{{ request('price_min') }}" step="0.01" min="0"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
                                 </div>
-
                                 <div>
                                     <label for="mobile_price_max" class="block text-sm font-medium text-gray-300">Max Price</label>
                                     <input type="number" name="price_max" id="mobile_price_max" value="{{ request('price_max') }}" step="0.01" min="0"
-                                        class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
                                 </div>
                             </div>
                         </div>
