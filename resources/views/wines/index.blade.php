@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="min-h-screen bg-[#1A1A1A]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <!-- Desktop Header with Search and Actions -->
             <div class="hidden sm:flex items-center justify-between mb-6 space-x-4">
                 <!-- Search Bar -->
