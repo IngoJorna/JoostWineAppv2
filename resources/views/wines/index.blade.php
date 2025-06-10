@@ -676,8 +676,9 @@
         }
 
         function updateQuantity(wineId, change) {
-            const quantityElement = document.getElementById(`quantity-${wineId}`);
-            const currentQuantity = parseInt(quantityElement.textContent);
+            const desktopQuantityElement = document.getElementById(`quantity-${wineId}`);
+            const mobileQuantityElement = document.querySelector(`#mobileWineList #quantity-${wineId}`);
+            const currentQuantity = parseInt(desktopQuantityElement.textContent);
             const newQuantity = Math.max(0, currentQuantity + change);
 
             fetch(`/wines/${wineId}/quantity`, {
@@ -693,7 +694,10 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    quantityElement.textContent = data.quantity;
+                    desktopQuantityElement.textContent = data.quantity;
+                    if (mobileQuantityElement) {
+                        mobileQuantityElement.textContent = data.quantity;
+                    }
                 }
             })
             .catch(error => {
