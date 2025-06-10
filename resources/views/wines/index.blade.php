@@ -419,13 +419,12 @@
             });
         }
 
-        // Search and Filter functionality
+        // Desktop Search and Filter functionality
         const searchInputDesktop = document.getElementById('searchInputDesktop');
-        const searchInputMobile = document.getElementById('searchInput');
         const wineList = document.getElementById('wineList');
         const wineItems = document.querySelectorAll('.wine-item');
 
-        function handleFilter() {
+        function handleDesktopFilter() {
             const filters = {
                 year: document.getElementById('year')?.value || '',
                 kind: document.getElementById('kind')?.value || '',
@@ -437,7 +436,7 @@
                 storage: document.getElementById('storage')?.value || '',
                 price_min: document.getElementById('price_min')?.value || '',
                 price_max: document.getElementById('price_max')?.value || '',
-                search: searchInputDesktop?.value || searchInputMobile?.value || ''
+                search: searchInputDesktop?.value || ''
             };
             
             wineItems.forEach(item => {
@@ -492,25 +491,22 @@
             });
         }
 
-        // Add event listeners for all filter inputs
-        function addFilterListeners() {
-            const filterInputs = document.querySelectorAll('#filterForm input, #filterForm select, #mobileFilterForm input, #mobileFilterForm select');
+        // Add event listeners for desktop filter inputs
+        function addDesktopFilterListeners() {
+            const filterInputs = document.querySelectorAll('#filterForm input, #filterForm select');
             filterInputs.forEach(input => {
-                input.addEventListener('change', handleFilter);
-                input.addEventListener('input', handleFilter);
+                input.addEventListener('input', handleDesktopFilter);
+                if (input.tagName === 'SELECT') {
+                    input.addEventListener('change', handleDesktopFilter);
+                }
             });
         }
 
+        // Initialize desktop filter listeners
         if (searchInputDesktop) {
-            searchInputDesktop.addEventListener('input', handleFilter);
+            searchInputDesktop.addEventListener('input', handleDesktopFilter);
         }
-
-        if (searchInputMobile) {
-            searchInputMobile.addEventListener('input', handleFilter);
-        }
-
-        // Initialize filter listeners
-        addFilterListeners();
+        addDesktopFilterListeners();
 
         function resetFilters() {
             // Clear desktop filters
@@ -540,10 +536,11 @@
             }
 
             // Trigger filter update
-            handleFilter();
+            handleDesktopFilter();
             updateActiveFiltersSummary();
         }
 
+        // Mobile specific functions
         function toggleFilterCategory(categoryId) {
             const category = document.getElementById(categoryId);
             const icon = document.getElementById(categoryId + 'Icon');
