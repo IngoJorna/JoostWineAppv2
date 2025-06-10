@@ -250,6 +250,11 @@
                             <span class="text-white font-semibold">Filters</span>
                         </div>
                         <div class="flex items-center space-x-4">
+                            <button id="collapseButton" onclick="toggleFilterCollapse()" class="text-gray-200 hover:text-white transition-transform duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
                             <button onclick="closeFilterModal()" class="text-gray-200 hover:text-white">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -258,95 +263,97 @@
                         </div>
                     </div>
 
-                    <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-4">
-                        <!-- Grid Layout for Filters -->
-                        <div class="grid grid-cols-2 gap-3">
-                            <!-- Year -->
-                            <div>
-                                <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
-                                <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
-                            </div>
-
-                            <!-- Kind -->
-                            <div>
-                                <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
-                                <select name="kind" id="mobile_kind"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
-                                    <option value="">All Kinds</option>
-                                    <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
-                                    <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
-                                    <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
-                                </select>
-                            </div>
-
-                            <!-- Type -->
-                            <div>
-                                <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
-                                <select name="type" id="mobile_type"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
-                                    <option value="">All Types</option>
-                                    <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                    <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
-                                    <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
-                                </select>
-                            </div>
-
-                            <!-- Storage -->
-                            <div>
-                                <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
-                                <select name="storage" id="mobile_storage"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
-                                    <option value="">All Storage</option>
-                                    <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                    <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
-                                    <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
-                                </select>
-                            </div>
-
-                            <!-- Winery -->
-                            <div>
-                                <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
-                                <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
-                            </div>
-
-                            <!-- Grape -->
-                            <div>
-                                <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
-                                <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
-                            </div>
-
-                            <!-- Region -->
-                            <div>
-                                <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
-                                <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
-                            </div>
-
-                            <!-- Country -->
-                            <div>
-                                <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
-                                <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
-                                    class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
-                            </div>
-
-                            <!-- Price Range -->
-                            <div class="col-span-2 grid grid-cols-2 gap-3">
-                                <div>
-                                    <label for="mobile_price_min" class="block text-sm font-medium text-gray-300">Min Price</label>
-                                    <input type="number" name="price_min" id="mobile_price_min" value="{{ request('price_min') }}" step="0.01" min="0"
+                    <div id="filterContent" class="transition-all duration-300 ease-in-out">
+                        <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-4">
+                            <!-- Grid Layout for Filters -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Year -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_year" class="block text-sm font-medium text-gray-300">Year</label>
+                                    <input type="number" name="year" id="mobile_year" value="{{ request('year') }}" min="1900" max="{{ date('Y') + 1 }}"
                                         class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
                                 </div>
-                                <div>
-                                    <label for="mobile_price_max" class="block text-sm font-medium text-gray-300">Max Price</label>
-                                    <input type="number" name="price_max" id="mobile_price_max" value="{{ request('price_max') }}" step="0.01" min="0"
+
+                                <!-- Kind -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_kind" class="block text-sm font-medium text-gray-300">Kind</label>
+                                    <select name="kind" id="mobile_kind"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">All Kinds</option>
+                                        <option value="Red" {{ request('kind') == 'Red' ? 'selected' : '' }}>Red</option>
+                                        <option value="White" {{ request('kind') == 'White' ? 'selected' : '' }}>White</option>
+                                        <option value="Rose" {{ request('kind') == 'Rose' ? 'selected' : '' }}>Rose</option>
+                                    </select>
+                                </div>
+
+                                <!-- Type -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_type" class="block text-sm font-medium text-gray-300">Type</label>
+                                    <select name="type" id="mobile_type"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">All Types</option>
+                                        <option value="Standard" {{ request('type') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                        <option value="Dessert" {{ request('type') == 'Dessert' ? 'selected' : '' }}>Dessert</option>
+                                        <option value="Sparkling" {{ request('type') == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
+                                    </select>
+                                </div>
+
+                                <!-- Storage -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_storage" class="block text-sm font-medium text-gray-300">Storage</label>
+                                    <select name="storage" id="mobile_storage"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">All Storage</option>
+                                        <option value="Standard" {{ request('storage') == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                        <option value="Preserve" {{ request('storage') == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                        <option value="Archive" {{ request('storage') == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                    </select>
+                                </div>
+
+                                <!-- Winery -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_winery" class="block text-sm font-medium text-gray-300">Winery</label>
+                                    <input type="text" name="winery" id="mobile_winery" value="{{ request('winery') }}"
                                         class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
                                 </div>
+
+                                <!-- Grape -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_grape" class="block text-sm font-medium text-gray-300">Grape</label>
+                                    <input type="text" name="grape" id="mobile_grape" value="{{ request('grape') }}"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Region -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_region" class="block text-sm font-medium text-gray-300">Region</label>
+                                    <input type="text" name="region" id="mobile_region" value="{{ request('region') }}"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Country -->
+                                <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="mobile_country" class="block text-sm font-medium text-gray-300">Country</label>
+                                    <input type="text" name="country" id="mobile_country" value="{{ request('country') }}"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Price Range -->
+                                <div class="col-span-2 grid grid-cols-2 gap-3">
+                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                        <label for="mobile_price_min" class="block text-sm font-medium text-gray-300">Min Price</label>
+                                        <input type="number" name="price_min" id="mobile_price_min" value="{{ request('price_min') }}" step="0.01" min="0"
+                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                    </div>
+                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                        <label for="mobile_price_max" class="block text-sm font-medium text-gray-300">Max Price</label>
+                                        <input type="number" name="price_max" id="mobile_price_max" value="{{ request('price_max') }}" step="0.01" min="0"
+                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </form>
+                        </form>
+                    </div>
                 </div>
             </div>
 
@@ -593,8 +600,7 @@
 
         // Define snap positions
         const SNAP_POSITIONS = {
-            BOTTOM: 0,
-            MIDDLE: -window.innerHeight * 0.4
+            BOTTOM: 0
         };
 
         function initDrag() {
@@ -620,7 +626,7 @@
 
             const currentY = e.touches[0].clientY;
             const diff = currentY - startY;
-            currentTranslateY = Math.min(Math.max(startTranslateY + diff, SNAP_POSITIONS.MIDDLE), SNAP_POSITIONS.BOTTOM);
+            currentTranslateY = Math.min(Math.max(startTranslateY + diff, -window.innerHeight * 0.8), SNAP_POSITIONS.BOTTOM);
             
             filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
         }
@@ -629,19 +635,50 @@
             isDragging = false;
             filterPanel.style.transition = 'transform 0.3s ease-out';
             
-            // Calculate which snap position is closest
-            const distances = {
-                bottom: Math.abs(currentTranslateY - SNAP_POSITIONS.BOTTOM),
-                middle: Math.abs(currentTranslateY - SNAP_POSITIONS.MIDDLE)
-            };
-
-            // Find the closest snap position
-            const closestPosition = Object.entries(distances).reduce((a, b) => a[1] < b[1] ? a : b)[0];
-            
-            // Snap to the closest position
-            currentTranslateY = closestPosition === 'middle' ? SNAP_POSITIONS.MIDDLE : SNAP_POSITIONS.BOTTOM;
-            
+            // Always snap to bottom
+            currentTranslateY = SNAP_POSITIONS.BOTTOM;
             filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+        }
+
+        let isCollapsed = false;
+
+        function toggleFilterCollapse() {
+            const filterContent = document.getElementById('filterContent');
+            const collapseButton = document.getElementById('collapseButton');
+            const filterPanel = document.getElementById('filterPanel');
+            const filterInputs = document.querySelectorAll('.filter-input');
+            
+            isCollapsed = !isCollapsed;
+            
+            if (isCollapsed) {
+                // Collapse
+                filterContent.style.maxHeight = '0';
+                filterContent.style.opacity = '0';
+                filterContent.style.overflow = 'hidden';
+                filterPanel.style.paddingBottom = '0.5rem';
+                collapseButton.style.transform = 'rotate(180deg)';
+                
+                // Hide all inputs immediately
+                filterInputs.forEach(input => {
+                    input.style.opacity = '0';
+                    input.style.transform = 'translateY(4px)';
+                });
+            } else {
+                // Expand
+                filterContent.style.maxHeight = filterContent.scrollHeight + 'px';
+                filterContent.style.opacity = '1';
+                filterContent.style.overflow = 'hidden';
+                filterPanel.style.paddingBottom = '1rem';
+                collapseButton.style.transform = 'rotate(0deg)';
+                
+                // Animate inputs line by line (2 at a time)
+                filterInputs.forEach((input, index) => {
+                    setTimeout(() => {
+                        input.style.opacity = '1';
+                        input.style.transform = 'translateY(0)';
+                    }, 20 * Math.floor(index / 2)); // Show 2 inputs at a time
+                });
+            }
         }
 
         function openFilterModal() {
@@ -649,6 +686,24 @@
             const filterButton = document.getElementById('filterButton');
             const addWineButton = document.getElementById('addWineButton');
             const buttonRect = filterButton.getBoundingClientRect();
+            const filterContent = document.getElementById('filterContent');
+            const collapseButton = document.getElementById('collapseButton');
+            const filterInputs = document.querySelectorAll('.filter-input');
+            
+            // Reset collapse state
+            isCollapsed = false;
+            filterContent.style.maxHeight = filterContent.scrollHeight + 'px';
+            filterContent.style.opacity = '1';
+            filterContent.style.overflow = 'hidden';
+            collapseButton.style.transform = 'rotate(0deg)';
+            
+            // Animate inputs line by line (2 at a time)
+            filterInputs.forEach((input, index) => {
+                setTimeout(() => {
+                    input.style.opacity = '1';
+                    input.style.transform = 'translateY(0)';
+                }, 20 * Math.floor(index / 2)); // Show 2 inputs at a time
+            });
             
             // Reset transform to bottom position
             currentTranslateY = SNAP_POSITIONS.BOTTOM;
@@ -696,6 +751,22 @@
             const modal = document.getElementById('filterModal');
             const filterButton = document.getElementById('filterButton');
             const addWineButton = document.getElementById('addWineButton');
+            const filterContent = document.getElementById('filterContent');
+            const collapseButton = document.getElementById('collapseButton');
+            const filterInputs = document.querySelectorAll('.filter-input');
+            
+            // Reset collapse state
+            isCollapsed = false;
+            filterContent.style.maxHeight = filterContent.scrollHeight + 'px';
+            filterContent.style.opacity = '1';
+            filterContent.style.overflow = 'hidden';
+            collapseButton.style.transform = 'rotate(0deg)';
+            
+            // Reset inputs
+            filterInputs.forEach(input => {
+                input.style.opacity = '0';
+                input.style.transform = 'translateY(4px)';
+            });
             
             // Reset transform to bottom position
             currentTranslateY = SNAP_POSITIONS.BOTTOM;
@@ -725,24 +796,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             updateActiveFiltersSummary();
         });
-
-        function closeFilter() {
-            const filterPanel = document.getElementById('mobileFilterPanel');
-            const filterButton = document.getElementById('filterButton');
-            
-            // Only proceed if both elements exist
-            if (filterPanel && filterButton) {
-                // Remove active class from button
-                filterButton.classList.remove('active');
-                
-                // Hide the panel with animation
-                filterPanel.classList.remove('translate-y-0', 'opacity-100');
-                filterPanel.classList.add('translate-y-full', 'opacity-0');
-                
-                // Remove click outside listener
-                document.removeEventListener('click', handleClickOutside);
-            }
-        }
 
         function handleFilter() {
             const form = document.getElementById('mobileFilterForm');
