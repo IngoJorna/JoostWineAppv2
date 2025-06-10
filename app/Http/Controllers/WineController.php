@@ -76,22 +76,21 @@ class WineController extends Controller
             'Winery' => 'nullable|string|max:255',
             'Grape' => 'nullable|string|max:255',
             'Price' => 'nullable|numeric|min:0',
-            'Shop' => 'nullable|string|max:255',
-            'Qualification' => 'nullable|string|max:255',
-            'Type' => 'nullable|string|in:Standard,Dessert,Port,Sparkling',
-            'Size' => 'nullable|string|max:255',
-            'ShelfLifeStart' => 'nullable|date',
-            'ShelfLifeEnd' => 'nullable|date|after_or_equal:ShelfLifeStart',
+            'Type' => 'nullable|string|in:Standard,Dessert,Sparkling',
             'Region' => 'nullable|string|max:255',
             'Country' => 'nullable|string|max:255',
             'Storage' => 'nullable|string|in:Standard,Preserve,Archive',
             'Comment' => 'nullable|string',
         ]);
 
+        // Set default values for required fields that might be null
+        $validated['Type'] = $validated['Type'] ?? 'Standard';
+        $validated['Storage'] = $validated['Storage'] ?? 'Standard';
+
         $wine = Wine::create($validated);
 
         return redirect()->route('wines.index')
-            ->with('success', 'Wine added successfully.');
+            ->with('success', 'Wine created successfully.');
     }
 
     public function updateQuantity(Request $request, Wine $wine)

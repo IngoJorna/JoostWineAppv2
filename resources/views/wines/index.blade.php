@@ -178,34 +178,34 @@
                                     </div>
                                 </div>
                                 <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <p class="text-sm text-gray-400">Type</p>
-                                            <p class="text-white">{{ $wine->Type }}</p>
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Type</span>
+                                            <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Winery</p>
-                                            <p class="text-white">{{ $wine->Winery }}</p>
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Storage</span>
+                                            <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Grape</p>
-                                            <p class="text-white">{{ $wine->Grape }}</p>
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Winery</span>
+                                            <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Region</p>
-                                            <p class="text-white">{{ $wine->Region }}</p>
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Grape</span>
+                                            <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Country</p>
-                                            <p class="text-white">{{ $wine->Country }}</p>
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Region</span>
+                                            <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Storage</p>
-                                            <p class="text-white">{{ $wine->Storage }}</p>
+                                        <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Country</span>
+                                            <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                         </div>
-                                        <div>
-                                            <p class="text-sm text-gray-400">Price</p>
-                                            <p class="text-white">€{{ number_format($wine->Price, 2) }}</p>
+                                        <div class="col-span-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                            <span class="block font-semibold text-gray-200 mb-1">Comment</span>
+                                            <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -269,34 +269,34 @@
                                 </div>
                             </div>
                             <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700">
-                                <div class="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <p class="text-sm text-gray-400">Type</p>
-                                        <p class="text-white">{{ $wine->Type }}</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Type</span>
+                                        <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Winery</p>
-                                        <p class="text-white">{{ $wine->Winery }}</p>
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Storage</span>
+                                        <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Grape</p>
-                                        <p class="text-white">{{ $wine->Grape }}</p>
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Winery</span>
+                                        <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Region</p>
-                                        <p class="text-white">{{ $wine->Region }}</p>
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Grape</span>
+                                        <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Country</p>
-                                        <p class="text-white">{{ $wine->Country }}</p>
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Region</span>
+                                        <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Storage</p>
-                                        <p class="text-white">{{ $wine->Storage }}</p>
+                                    <div class="p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Country</span>
+                                        <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                     </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Price</p>
-                                        <p class="text-white">€{{ number_format($wine->Price, 2) }}</p>
+                                    <div class="col-span-2 p-3 bg-gray-700/30 rounded-lg border border-gray-600">
+                                        <span class="block font-semibold text-gray-200 mb-1">Comment</span>
+                                        <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -423,6 +423,139 @@
                 </div>
             </div>
 
+            <!-- Create Panel - Mobile Only -->
+            <div id="createModal" class="fixed bottom-6 right-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-right">
+                <div id="createPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span class="text-white font-semibold">Create Wine</span>
+                        </div>
+                        <button onclick="closeCreateModal()" class="text-gray-200 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="createContent" class="transition-all duration-300 ease-in-out">
+                        <form id="createWineForm" action="{{ route('wines.store') }}" method="POST" class="space-y-4">
+                            @csrf
+                            <!-- Grid Layout for Form Fields -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Name -->
+                                <div class="col-span-2 create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Name" class="block text-sm font-medium text-gray-300">Name *</label>
+                                    <input type="text" name="Name" id="Name" required
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Year -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Year" class="block text-sm font-medium text-gray-300">Year *</label>
+                                    <input type="number" name="Year" id="Year" required min="1900" max="{{ date('Y') + 1 }}"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Kind -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Kind" class="block text-sm font-medium text-gray-300">Kind *</label>
+                                    <select name="Kind" id="Kind" required
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">Select Kind</option>
+                                        <option value="Red">Red</option>
+                                        <option value="White">White</option>
+                                        <option value="Rose">Rose</option>
+                                    </select>
+                                </div>
+
+                                <!-- Price -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Price" class="block text-sm font-medium text-gray-300">Price</label>
+                                    <input type="number" name="Price" id="Price" step="0.01" min="0"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Quantity" class="block text-sm font-medium text-gray-300">Quantity *</label>
+                                    <input type="number" name="Quantity" id="Quantity" required min="0"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Type -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Type" class="block text-sm font-medium text-gray-300">Type</label>
+                                    <select name="Type" id="Type"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">Select Type</option>
+                                        <option value="Standard">Standard</option>
+                                        <option value="Dessert">Dessert</option>
+                                        <option value="Sparkling">Sparkling</option>
+                                    </select>
+                                </div>
+
+                                <!-- Storage -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Storage" class="block text-sm font-medium text-gray-300">Storage</label>
+                                    <select name="Storage" id="Storage"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                        <option value="">Select Storage</option>
+                                        <option value="Standard">Standard</option>
+                                        <option value="Preserve">Preserve</option>
+                                        <option value="Archive">Archive</option>
+                                    </select>
+                                </div>
+
+                                <!-- Winery -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Winery" class="block text-sm font-medium text-gray-300">Winery</label>
+                                    <input type="text" name="Winery" id="Winery"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Grape -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Grape" class="block text-sm font-medium text-gray-300">Grape</label>
+                                    <input type="text" name="Grape" id="Grape"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Country -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Country" class="block text-sm font-medium text-gray-300">Country</label>
+                                    <input type="text" name="Country" id="Country"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Region -->
+                                <div class="create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Region" class="block text-sm font-medium text-gray-300">Region</label>
+                                    <input type="text" name="Region" id="Region"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400">
+                                </div>
+
+                                <!-- Comment -->
+                                <div class="col-span-2 create-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <label for="Comment" class="block text-sm font-medium text-gray-300">Comment</label>
+                                    <textarea name="Comment" id="Comment" rows="3"
+                                        class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] placeholder-gray-400"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="mt-6">
+                                <button type="submit" class="w-full bg-white text-[#722F37] py-2 px-4 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+                                    Create Wine
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             <!-- Fixed Action Buttons -->
             <div class="fixed bottom-6 left-6 right-6 flex justify-between items-center z-40 md:hidden">
                 <!-- Filter Button -->
@@ -434,12 +567,12 @@
                 </button>
 
                 <!-- Add Wine Button -->
-                <a id="addWineButton" href="{{ route('wines.create') }}" 
+                <button id="addWineButton" onclick="openCreateModal()" 
                     class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                </a>
+                </button>
             </div>
         </div>
     </div>
@@ -970,6 +1103,101 @@
                 }
             });
         }
+
+        // Create Panel Functions
+        function openCreateModal() {
+            const modal = document.getElementById('createModal');
+            const addWineButton = document.getElementById('addWineButton');
+            const filterButton = document.getElementById('filterButton');
+            const buttonRect = addWineButton.getBoundingClientRect();
+            const createContent = document.getElementById('createContent');
+            const createInputs = document.querySelectorAll('.create-input');
+            
+            // Reset transform to bottom position
+            currentTranslateY = SNAP_POSITIONS.BOTTOM;
+            if (createPanel) {
+                createPanel.style.transform = `translateY(${currentTranslateY}px)`;
+            }
+            
+            // Position the modal at the add wine button's position
+            modal.style.right = `${window.innerWidth - buttonRect.right}px`;
+            modal.style.bottom = `${window.innerHeight - buttonRect.bottom}px`;
+            
+            // Transform the add wine button into the modal
+            addWineButton.style.transform = 'scale(0)';
+            addWineButton.style.opacity = '0';
+            addWineButton.style.pointerEvents = 'none';
+            
+            // Hide filter button
+            filterButton.style.transform = 'translateX(-100%)';
+            filterButton.style.opacity = '0';
+            filterButton.style.pointerEvents = 'none';
+            
+            // Show modal with animation
+            modal.classList.remove('scale-0', 'opacity-0');
+            modal.classList.add('scale-100', 'opacity-100');
+
+            // Animate inputs line by line (2 at a time)
+            createInputs.forEach((input, index) => {
+                setTimeout(() => {
+                    input.style.opacity = '1';
+                    input.style.transform = 'translateY(0)';
+                }, 20 * Math.floor(index / 2)); // Show 2 inputs at a time
+            });
+
+            // Add click outside listener
+            document.addEventListener('click', handleCreateClickOutside);
+        }
+
+        function handleCreateClickOutside(event) {
+            const createPanel = document.getElementById('createPanel');
+            const addWineButton = document.getElementById('addWineButton');
+            
+            if (createPanel && addWineButton && 
+                !createPanel.contains(event.target) && 
+                !addWineButton.contains(event.target)) {
+                closeCreateModal();
+            }
+        }
+
+        function closeCreateModal() {
+            const modal = document.getElementById('createModal');
+            const addWineButton = document.getElementById('addWineButton');
+            const filterButton = document.getElementById('filterButton');
+            const createInputs = document.querySelectorAll('.create-input');
+            
+            // Reset inputs
+            createInputs.forEach(input => {
+                input.style.opacity = '0';
+                input.style.transform = 'translateY(4px)';
+            });
+            
+            // Hide modal with animation
+            modal.classList.remove('scale-100', 'opacity-100');
+            modal.classList.add('scale-0', 'opacity-0');
+            
+            // Transform the add wine button back
+            addWineButton.style.transform = 'scale(1)';
+            addWineButton.style.opacity = '1';
+            addWineButton.style.pointerEvents = 'auto';
+            
+            // Show filter button
+            filterButton.style.transform = 'translateX(0)';
+            filterButton.style.opacity = '1';
+            filterButton.style.pointerEvents = 'auto';
+            
+            // Remove click outside listener
+            document.removeEventListener('click', handleCreateClickOutside);
+        }
+
+        // Initialize create panel animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const createInputs = document.querySelectorAll('.create-input');
+            createInputs.forEach(input => {
+                input.style.opacity = '0';
+                input.style.transform = 'translateY(4px)';
+            });
+        });
     </script>
     @endpush
 </x-app-layout> 
