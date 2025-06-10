@@ -524,6 +524,7 @@
 
             // Trigger filter update
             handleDesktopFilter();
+            handleFilter();
             updateActiveFiltersSummary();
         }
 
@@ -827,9 +828,6 @@
                 if (wineListContent) {
                     wineList.innerHTML = wineListContent.innerHTML;
                 }
-                
-                // Close the filter panel
-                closeFilter();
             })
             .catch(error => {
                 console.error('Error:', error);
