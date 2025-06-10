@@ -177,7 +177,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                     <div class="grid grid-cols-2 gap-4 text-sm">
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Type</span>
@@ -276,7 +276,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out max-h-0">
+                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                 <div class="grid grid-cols-2 gap-4 text-sm">
                                     <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                         <span class="block font-medium text-gray-200 mb-1.5">Type</span>
@@ -601,19 +601,31 @@
             const arrow = element.querySelector('svg');
             
             if (details.classList.contains('hidden')) {
+                // Show details
                 details.classList.remove('hidden');
                 // Force a reflow
                 details.offsetHeight;
-                details.classList.remove('max-h-0');
-                details.classList.add('max-h-[1000px]');
-                arrow.style.transform = 'rotate(180deg)';
+                details.style.maxHeight = '0';
+                details.style.opacity = '0';
+                details.style.transform = 'translateY(-10px)';
+                
+                // Start animation
+                requestAnimationFrame(() => {
+                    details.style.maxHeight = details.scrollHeight + 'px';
+                    details.style.opacity = '1';
+                    details.style.transform = 'translateY(0)';
+                    arrow.style.transform = 'rotate(180deg)';
+                });
             } else {
-                details.classList.remove('max-h-[1000px]');
-                details.classList.add('max-h-0');
+                // Hide details
+                details.style.maxHeight = '0';
+                details.style.opacity = '0';
+                details.style.transform = 'translateY(-10px)';
                 arrow.style.transform = 'rotate(0deg)';
+                
                 // Wait for the animation to complete before hiding
                 setTimeout(() => {
-                    if (details.classList.contains('max-h-0')) {
+                    if (details.style.maxHeight === '0px') {
                         details.classList.add('hidden');
                     }
                 }, 300);
