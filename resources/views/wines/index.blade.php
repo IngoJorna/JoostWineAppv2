@@ -181,6 +181,18 @@ A<x-app-layout>
                                 <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                     <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
                                         <div class="grid grid-cols-2 gap-4 text-sm">
+                                            <!-- Grape field spans 2 columns -->
+                                            <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="text" name="Grape" value="{{ $wine->Grape }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+
+                                            <!-- Regular single-column fields -->
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Type</span>
                                                 <div class="view-mode">
@@ -195,78 +207,65 @@ A<x-app-layout>
                                                     </select>
                                                 </div>
                                             </div>
+
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                                        <option value="">Select Storage</option>
-                                                        <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                                        <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
-                                                        <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
-                                                    </select>
+                                                    <input type="text" name="Storage" value="{{ $wine->Storage }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                                 </div>
                                             </div>
+
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Price</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Price ? '€' . number_format($wine->Price, 2) : '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <input type="number" name="Price" value="{{ $wine->Price }}" step="0.01" min="0"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <input type="number" step="0.01" name="Price" value="{{ $wine->Price }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                                 </div>
                                             </div>
+
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <input type="text" name="Winery" value="{{ $wine->Winery }}"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <input type="text" name="Winery" value="{{ $wine->Winery }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                                 </div>
                                             </div>
-                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                                <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
-                                                <div class="view-mode">
-                                                    <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
-                                                </div>
-                                                <div class="edit-mode hidden">
-                                                    <input type="text" name="Grape" value="{{ $wine->Grape }}"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                                </div>
-                                            </div>
+
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Region</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <input type="text" name="Region" value="{{ $wine->Region }}"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <input type="text" name="Region" value="{{ $wine->Region }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                                 </div>
                                             </div>
+
                                             <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Country</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <input type="text" name="Country" value="{{ $wine->Country }}"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <input type="text" name="Country" value="{{ $wine->Country }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                                 </div>
                                             </div>
+
+                                            <!-- Comment field spans 2 columns -->
                                             <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
                                                 <div class="view-mode">
                                                     <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <textarea name="Comment" rows="3"
-                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
+                                                    <textarea name="Comment" rows="3" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -366,6 +365,18 @@ A<x-app-layout>
                             <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                 <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
                                     <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <!-- Grape field spans 2 columns -->
+                                        <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="text" name="Grape" value="{{ $wine->Grape }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+
+                                        <!-- Regular single-column fields -->
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Type</span>
                                             <div class="view-mode">
@@ -380,78 +391,65 @@ A<x-app-layout>
                                                 </select>
                                             </div>
                                         </div>
+
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                                    <option value="">Select Storage</option>
-                                                    <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
-                                                    <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
-                                                    <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
-                                                </select>
+                                                <input type="text" name="Storage" value="{{ $wine->Storage }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                             </div>
                                         </div>
+
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Price</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Price ? '€' . number_format($wine->Price, 2) : '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <input type="number" name="Price" value="{{ $wine->Price }}" step="0.01" min="0"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                <input type="number" step="0.01" name="Price" value="{{ $wine->Price }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                             </div>
                                         </div>
+
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <input type="text" name="Winery" value="{{ $wine->Winery }}"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                <input type="text" name="Winery" value="{{ $wine->Winery }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                             </div>
                                         </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
-                                            <div class="view-mode">
-                                                <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
-                                            </div>
-                                            <div class="edit-mode hidden">
-                                                <input type="text" name="Grape" value="{{ $wine->Grape }}"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
-                                            </div>
-                                        </div>
+
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Region</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <input type="text" name="Region" value="{{ $wine->Region }}"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                <input type="text" name="Region" value="{{ $wine->Region }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                             </div>
                                         </div>
+
                                         <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Country</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <input type="text" name="Country" value="{{ $wine->Country }}"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                <input type="text" name="Country" value="{{ $wine->Country }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
                                             </div>
                                         </div>
+
+                                        <!-- Comment field spans 2 columns -->
                                         <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
                                             <div class="view-mode">
                                                 <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <textarea name="Comment" rows="3"
-                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
+                                                <textarea name="Comment" rows="3" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
                                             </div>
                                         </div>
                                     </div>
