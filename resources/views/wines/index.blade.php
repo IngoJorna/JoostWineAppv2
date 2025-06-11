@@ -167,11 +167,17 @@
                                     </div>
                                     <div class="flex items-center space-x-4">
                                         <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
-                                            @if($wine->Kind === 'Red') bg-red-900/50 text-red-200
+                                            @if($wine->Storage === 'Preserve') bg-gray-900/50 text-gray-200
+                                            @elseif($wine->Storage === 'Archive') bg-blue-900/50 text-blue-200
+                                            @elseif($wine->Kind === 'Red') bg-red-900/50 text-red-200
                                             @elseif($wine->Kind === 'White') bg-yellow-900/50 text-yellow-200
                                             @else bg-pink-900/50 text-pink-200
                                             @endif">
-                                            {{ $wine->Kind }}
+                                            @if($wine->Storage === 'Preserve' || $wine->Storage === 'Archive')
+                                                {{ $wine->Storage }}
+                                            @else
+                                                {{ $wine->Kind }}
+                                            @endif
                                         </span>
                                         <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -355,11 +361,17 @@
                                 </div>
                                 <div class="flex items-center space-x-4">
                                     <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium
-                                        @if($wine->Kind === 'Red') bg-red-900/50 text-red-200
+                                        @if($wine->Storage === 'Preserve') bg-gray-900/50 text-gray-200
+                                        @elseif($wine->Storage === 'Archive') bg-blue-900/50 text-blue-200
+                                        @elseif($wine->Kind === 'Red') bg-red-900/50 text-red-200
                                         @elseif($wine->Kind === 'White') bg-yellow-900/50 text-yellow-200
                                         @else bg-pink-900/50 text-pink-200
                                         @endif">
-                                        {{ $wine->Kind }}
+                                        @if($wine->Storage === 'Preserve' || $wine->Storage === 'Archive')
+                                            {{ $wine->Storage }}
+                                        @else
+                                            {{ $wine->Kind }}
+                                        @endif
                                     </span>
                                     <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
