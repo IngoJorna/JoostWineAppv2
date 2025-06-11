@@ -1,4 +1,4 @@
-A<x-app-layout>
+<x-app-layout>
     <div class="min-h-screen bg-[#1A1A1A]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <!-- Desktop Header with Search and Actions -->
