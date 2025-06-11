@@ -214,7 +214,11 @@
                                                     <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                                 </div>
                                                 <div class="edit-mode hidden">
-                                                    <input type="text" name="Storage" value="{{ $wine->Storage }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                        <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                        <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                                        <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                                    </select>
                                                 </div>
                                             </div>
 
@@ -398,7 +402,11 @@
                                                 <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
                                             </div>
                                             <div class="edit-mode hidden">
-                                                <input type="text" name="Storage" value="{{ $wine->Storage }}" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                    <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                                    <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                                </select>
                                             </div>
                                         </div>
 
@@ -820,7 +828,7 @@
                 details.style.transform = 'translateY(0)';
                 if (arrow) arrow.style.transform = 'rotate(180deg)';
                 
-                // Transform filter button to edit button and add wine button to save button
+                // Set up mobile buttons
                 if (window.innerWidth < 768) { // Only on mobile
                     const wineId = element.closest('.wine-item').dataset.wineId;
                     const wineForm = details.querySelector('.wine-edit-form');
@@ -834,21 +842,10 @@
                         }
                     };
                     
-                    // Set up save button
-                    addWineButton.onclick = function() {
-                        if (wineForm.classList.contains('editing')) {
-                            wineForm.requestSubmit();
-                        }
-                    };
-                    
                     // Update icons
                     filterIcon.classList.add('hidden');
                     editIcon.classList.remove('hidden');
                     filterButton.classList.add('bg-[#8B3A44]');
-                    
-                    // Update add wine button icon to checkmark
-                    const addWineIcon = addWineButton.querySelector('svg');
-                    addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />';
                 }
             } else {
                 // Hide details
@@ -1581,6 +1578,7 @@
             const editIcon = filterButton.querySelector('#editIcon');
             const editButton = form.querySelector('.edit-button');
             const editModeButtons = form.querySelector('.edit-mode-buttons');
+            const addWineButton = document.getElementById('addWineButton');
             
             // Update form state
             form.classList.add('editing');
@@ -1592,6 +1590,15 @@
             if (window.innerWidth < 768) {
                 // Mobile view - update filter button to cancel button
                 editIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+                
+                // Transform add wine button to save button
+                addWineButton.onclick = function() {
+                    form.requestSubmit();
+                };
+                
+                // Update add wine button icon to checkmark
+                const addWineIcon = addWineButton.querySelector('svg');
+                addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />';
             } else {
                 // Desktop view - show edit mode buttons
                 editButton.classList.add('hidden');
@@ -1606,6 +1613,7 @@
             const editIcon = filterButton.querySelector('#editIcon');
             const editButton = form.querySelector('.edit-button');
             const editModeButtons = form.querySelector('.edit-mode-buttons');
+            const addWineButton = document.getElementById('addWineButton');
             
             // Update form state
             form.classList.remove('editing');
@@ -1617,6 +1625,13 @@
             if (window.innerWidth < 768) {
                 // Mobile view - reset filter button to edit icon
                 editIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />';
+                
+                // Reset add wine button
+                addWineButton.onclick = openCreateModal;
+                
+                // Reset add wine button icon
+                const addWineIcon = addWineButton.querySelector('svg');
+                addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>';
             } else {
                 // Desktop view - show edit button
                 editButton.classList.remove('hidden');
@@ -1681,9 +1696,6 @@
 
                 // Switch back to view mode
                 cancelEdit(form);
-                
-                // Show success message
-                alert('Wine updated successfully!');
                 
             } catch (error) {
                 console.error('Error:', error);
