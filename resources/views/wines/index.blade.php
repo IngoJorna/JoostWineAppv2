@@ -129,6 +129,7 @@
                     <div class="space-y-6" id="wineList">
                         @foreach($wines as $wine)
                             <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+                                data-wine-id="{{ $wine->WineId }}"
                                 data-year="{{ $wine->Year }}"
                                 data-kind="{{ $wine->Kind }}"
                                 data-type="{{ $wine->Type }}"
@@ -236,7 +237,17 @@
 
                 <div class="space-y-6" id="mobileWineList">
                     @foreach($wines as $wine)
-                        <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl opacity-0 translate-y-4 animate-fade-in-up">
+                        <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl opacity-0 translate-y-4 animate-fade-in-up"
+                            data-wine-id="{{ $wine->WineId }}"
+                            data-year="{{ $wine->Year }}"
+                            data-kind="{{ $wine->Kind }}"
+                            data-type="{{ $wine->Type }}"
+                            data-winery="{{ $wine->Winery }}"
+                            data-grape="{{ $wine->Grape }}"
+                            data-region="{{ $wine->Region }}"
+                            data-country="{{ $wine->Country }}"
+                            data-storage="{{ $wine->Storage }}"
+                            data-price="{{ $wine->Price }}">
                             <div class="flex justify-between items-center cursor-pointer" onclick="toggleWineDetails(this)">
                                 <div>
                                     <h2 class="text-2xl font-semibold text-white">
@@ -306,14 +317,6 @@
                                         <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
                                         <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
                                     </div>
-                                </div>
-                                <div class="mt-4 flex justify-end">
-                                    <a href="{{ route('wines.edit', $wine->WineId) }}" class="px-4 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center space-x-2">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                        </svg>
-                                        <span>Edit Wine</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -574,11 +577,14 @@
 
             <!-- Fixed Action Buttons -->
             <div class="fixed bottom-6 left-6 right-6 flex justify-between items-center z-40 md:hidden">
-                <!-- Filter Button -->
+                <!-- Filter/Edit Button -->
                 <button id="filterButton" onclick="openFilterModal()" 
                     class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg id="filterIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    <svg id="editIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
                 </button>
 
@@ -598,49 +604,44 @@
         // Add this at the beginning of your script section
         function toggleWineDetails(element) {
             const details = element.nextElementSibling;
-            const arrow = element.querySelector('svg');
-            
-            // Close any other open wine details sections
-            const allWineDetails = document.querySelectorAll('.wine-details:not(.hidden)');
-            allWineDetails.forEach(otherDetails => {
-                if (otherDetails !== details) {
-                    otherDetails.style.maxHeight = '0';
-                    otherDetails.style.opacity = '0';
-                    otherDetails.style.transform = 'translateY(-10px)';
-                    const otherArrow = otherDetails.previousElementSibling.querySelector('svg');
-                    if (otherArrow) {
-                        otherArrow.style.transform = 'rotate(0deg)';
-                    }
-                    setTimeout(() => {
-                        if (otherDetails.style.maxHeight === '0px') {
-                            otherDetails.classList.add('hidden');
-                        }
-                    }, 300);
-                }
-            });
+            const arrow = element.querySelector('.arrow-icon');
+            const filterButton = document.getElementById('filterButton');
+            const filterIcon = document.getElementById('filterIcon');
+            const editIcon = document.getElementById('editIcon');
+            const addWineButton = document.getElementById('addWineButton');
             
             if (details.classList.contains('hidden')) {
                 // Show details
                 details.classList.remove('hidden');
-                // Force a reflow
-                details.offsetHeight;
-                details.style.maxHeight = '0';
-                details.style.opacity = '0';
-                details.style.transform = 'translateY(-10px)';
+                details.style.maxHeight = details.scrollHeight + 'px';
+                details.style.opacity = '1';
+                details.style.transform = 'translateY(0)';
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
                 
-                // Start animation
-                requestAnimationFrame(() => {
-                    details.style.maxHeight = details.scrollHeight + 'px';
-                    details.style.opacity = '1';
-                    details.style.transform = 'translateY(0)';
-                    arrow.style.transform = 'rotate(180deg)';
-                });
+                // Transform filter button to edit button
+                if (window.innerWidth < 768) { // Only on mobile
+                    filterButton.onclick = function() {
+                        const wineId = element.closest('.wine-item').dataset.wineId;
+                        window.location.href = `/wines/${wineId}/edit`;
+                    };
+                    filterIcon.classList.add('hidden');
+                    editIcon.classList.remove('hidden');
+                    filterButton.classList.add('bg-[#8B3A44]');
+                }
             } else {
                 // Hide details
                 details.style.maxHeight = '0';
                 details.style.opacity = '0';
                 details.style.transform = 'translateY(-10px)';
-                arrow.style.transform = 'rotate(0deg)';
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+                
+                // Transform edit button back to filter button
+                if (window.innerWidth < 768) { // Only on mobile
+                    filterButton.onclick = openFilterModal;
+                    filterIcon.classList.remove('hidden');
+                    editIcon.classList.add('hidden');
+                    filterButton.classList.remove('bg-[#8B3A44]');
+                }
                 
                 // Wait for the animation to complete before hiding
                 setTimeout(() => {
