@@ -11,6 +11,11 @@ class WineController extends Controller
     {
         $query = Wine::query();
 
+        // By default, exclude archived wines unless specifically requested
+        if (!$request->filled('storage')) {
+            $query->where('Storage', '!=', 'Archive');
+        }
+
         // Apply filters if they exist
         if ($request->filled('name')) {
             $query->where('Name', 'like', '%' . $request->name . '%');
@@ -55,6 +60,10 @@ class WineController extends Controller
         if ($request->filled('price_max')) {
             $query->where('Price', '<=', $request->price_max);
         }
+
+        // Order preserved wines to the bottom
+        $query->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END")
+              ->orderBy('Name');
 
         $wines = $query->get();
 
