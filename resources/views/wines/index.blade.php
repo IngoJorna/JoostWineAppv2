@@ -600,6 +600,25 @@
             const details = element.nextElementSibling;
             const arrow = element.querySelector('svg');
             
+            // Close any other open wine details sections
+            const allWineDetails = document.querySelectorAll('.wine-details:not(.hidden)');
+            allWineDetails.forEach(otherDetails => {
+                if (otherDetails !== details) {
+                    otherDetails.style.maxHeight = '0';
+                    otherDetails.style.opacity = '0';
+                    otherDetails.style.transform = 'translateY(-10px)';
+                    const otherArrow = otherDetails.previousElementSibling.querySelector('svg');
+                    if (otherArrow) {
+                        otherArrow.style.transform = 'rotate(0deg)';
+                    }
+                    setTimeout(() => {
+                        if (otherDetails.style.maxHeight === '0px') {
+                            otherDetails.classList.add('hidden');
+                        }
+                    }, 300);
+                }
+            });
+            
             if (details.classList.contains('hidden')) {
                 // Show details
                 details.classList.remove('hidden');
