@@ -9,6 +9,8 @@ class Wine extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     protected $table = 'wines';
     protected $primaryKey = 'WineId';
 

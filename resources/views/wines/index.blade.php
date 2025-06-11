@@ -769,6 +769,49 @@
             const editIcon = document.getElementById('editIcon');
             const addWineButton = document.getElementById('addWineButton');
             
+            // Close any other open wine items first
+            const allWineItems = document.querySelectorAll('.wine-item');
+            allWineItems.forEach(item => {
+                if (item !== element.closest('.wine-item')) {
+                    const otherDetails = item.querySelector('.wine-details');
+                    const otherArrow = item.querySelector('.arrow-icon');
+                    const otherForm = otherDetails?.querySelector('.wine-edit-form');
+                    
+                    if (otherDetails && !otherDetails.classList.contains('hidden')) {
+                        // If the other item is in edit mode, cancel it
+                        if (otherForm && otherForm.classList.contains('editing')) {
+                            cancelEdit(otherForm);
+                        }
+                        
+                        // Hide the details
+                        otherDetails.style.maxHeight = '0';
+                        otherDetails.style.opacity = '0';
+                        otherDetails.style.transform = 'translateY(-10px)';
+                        if (otherArrow) otherArrow.style.transform = 'rotate(0deg)';
+                        
+                        // Reset mobile buttons if needed
+                        if (window.innerWidth < 768) {
+                            filterButton.onclick = openFilterModal;
+                            addWineButton.onclick = openCreateModal;
+                            
+                            // Reset icons
+                            filterIcon.classList.remove('hidden');
+                            editIcon.classList.add('hidden');
+                            filterButton.classList.remove('bg-[#8B3A44]');
+                            
+                            // Reset add wine button icon
+                            const addWineIcon = addWineButton.querySelector('svg');
+                            addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>';
+                        }
+                        
+                        // Wait for the animation to complete before hiding
+                        setTimeout(() => {
+                            otherDetails.classList.add('hidden');
+                        }, 300);
+                    }
+                }
+            });
+            
             if (details.classList.contains('hidden')) {
                 // Show details
                 details.classList.remove('hidden');
@@ -949,17 +992,24 @@
         function actuallyUpdateQuantity(wineId, newQuantity) {
             const desktopQuantityElement = document.getElementById(`quantity-${wineId}`);
             const mobileQuantityElement = document.querySelector(`#mobileWineList #quantity-${wineId}`);
+            
             fetch(`/wines/${wineId}/quantity`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
                 },
                 body: JSON.stringify({
                     quantity: newQuantity
                 })
             })
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
             .then(data => {
                 if (data.success) {
                     if (data.deleted) {
@@ -976,10 +1026,19 @@
                             mobileQuantityElement.textContent = data.quantity;
                         }
                     }
+                } else {
+                    throw new Error('Update failed');
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
+                // Revert the quantity display to its previous value
+                const currentQuantity = parseInt(desktopQuantityElement.textContent);
+                desktopQuantityElement.textContent = currentQuantity;
+                if (mobileQuantityElement) {
+                    mobileQuantityElement.textContent = currentQuantity;
+                }
+                alert('Failed to update quantity. Please try again.');
             });
         }
 
