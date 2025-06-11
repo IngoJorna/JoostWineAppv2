@@ -1,4 +1,4 @@
-<x-app-layout>
+A<x-app-layout>
     <div class="min-h-screen bg-[#1A1A1A]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <!-- Desktop Header with Search and Actions -->
@@ -179,44 +179,120 @@
                                     </div>
                                 </div>
                                 <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
-                                    <div class="grid grid-cols-2 gap-4 text-sm">
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Type</span>
-                                            <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
+                                    <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
+                                        <div class="grid grid-cols-2 gap-4 text-sm">
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Type</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <select name="Type" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                        <option value="">Select Type</option>
+                                                        <option value="Standard" {{ $wine->Type == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                        <option value="Dessert" {{ $wine->Type == 'Dessert' ? 'selected' : '' }}>Dessert</option>
+                                                        <option value="Sparkling" {{ $wine->Type == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                        <option value="">Select Storage</option>
+                                                        <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                        <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                                        <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Price</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Price ? '€' . number_format($wine->Price, 2) : '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="number" name="Price" value="{{ $wine->Price }}" step="0.01" min="0"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="text" name="Winery" value="{{ $wine->Winery }}"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="text" name="Grape" value="{{ $wine->Grape }}"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Region</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="text" name="Region" value="{{ $wine->Region }}"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+                                            <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Country</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <input type="text" name="Country" value="{{ $wine->Country }}"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                </div>
+                                            </div>
+                                            <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                                <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
+                                                <div class="view-mode">
+                                                    <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
+                                                </div>
+                                                <div class="edit-mode hidden">
+                                                    <textarea name="Comment" rows="3"
+                                                        class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
-                                            <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
+                                        <div class="mt-4 flex justify-end space-x-4 hidden md:flex">
+                                            <button type="button" onclick="toggleEditMode(this.closest('.wine-edit-form'))" class="edit-button px-4 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center space-x-2">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                                <span>Edit Wine</span>
+                                            </button>
+                                            <div class="edit-mode-buttons hidden space-x-4">
+                                                <button type="submit" class="save-button px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center space-x-2">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                    <span>Save</span>
+                                                </button>
+                                                <button type="button" onclick="cancelEdit(this.closest('.wine-edit-form'))" class="cancel-button px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                    <span>Cancel</span>
+                                                </button>
+                                            </div>
                                         </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
-                                            <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
-                                        </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
-                                            <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
-                                        </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Region</span>
-                                            <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
-                                        </div>
-                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Country</span>
-                                            <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
-                                        </div>
-                                        <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                            <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
-                                            <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
-                                        </div>
-                                    </div>
-                                    <div class="mt-4 flex justify-end">
-                                        <a href="{{ route('wines.edit', $wine->WineId) }}" class="px-4 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center space-x-2">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                            </svg>
-                                            <span>Edit Wine</span>
-                                        </a>
-                                    </div>
+                                    </form>
                                 </div>
                             </div>
                         @endforeach
@@ -288,36 +364,121 @@
                                 </div>
                             </div>
                             <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
-                                <div class="grid grid-cols-2 gap-4 text-sm">
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Type</span>
-                                        <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
+                                <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Type</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Type ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <select name="Type" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <option value="">Select Type</option>
+                                                    <option value="Standard" {{ $wine->Type == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                    <option value="Dessert" {{ $wine->Type == 'Dessert' ? 'selected' : '' }}>Dessert</option>
+                                                    <option value="Sparkling" {{ $wine->Type == 'Sparkling' ? 'selected' : '' }}>Sparkling</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <select name="Storage" class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                                    <option value="">Select Storage</option>
+                                                    <option value="Standard" {{ $wine->Storage == 'Standard' ? 'selected' : '' }}>Standard</option>
+                                                    <option value="Preserve" {{ $wine->Storage == 'Preserve' ? 'selected' : '' }}>Preserve</option>
+                                                    <option value="Archive" {{ $wine->Storage == 'Archive' ? 'selected' : '' }}>Archive</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Price</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Price ? '€' . number_format($wine->Price, 2) : '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="number" name="Price" value="{{ $wine->Price }}" step="0.01" min="0"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="text" name="Winery" value="{{ $wine->Winery }}"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="text" name="Grape" value="{{ $wine->Grape }}"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Region</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="text" name="Region" value="{{ $wine->Region }}"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+                                        <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Country</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <input type="text" name="Country" value="{{ $wine->Country }}"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
+                                            <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
+                                            <div class="view-mode">
+                                                <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
+                                            </div>
+                                            <div class="edit-mode hidden">
+                                                <textarea name="Comment" rows="3"
+                                                    class="w-full bg-[#2D2D2D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">{{ $wine->Comment }}</textarea>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Storage</span>
-                                        <span class="text-gray-300">{{ $wine->Storage ?: '-' }}</span>
+                                    <!-- Only show edit buttons on desktop -->
+                                    <div class="mt-4 flex justify-end space-x-4 hidden md:flex">
+                                        <button type="button" onclick="toggleEditMode(this.closest('.wine-edit-form'))" class="edit-button px-4 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center space-x-2">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                            <span>Edit Wine</span>
+                                        </button>
+                                        <div class="edit-mode-buttons hidden space-x-4">
+                                            <button type="submit" class="save-button px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 flex items-center space-x-2">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                                <span>Save</span>
+                                            </button>
+                                            <button type="button" onclick="cancelEdit(this.closest('.wine-edit-form'))" class="cancel-button px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200 flex items-center space-x-2">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                                <span>Cancel</span>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Winery</span>
-                                        <span class="text-gray-300">{{ $wine->Winery ?: '-' }}</span>
-                                    </div>
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
-                                        <span class="text-gray-300">{{ $wine->Grape ?: '-' }}</span>
-                                    </div>
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Region</span>
-                                        <span class="text-gray-300">{{ $wine->Region ?: '-' }}</span>
-                                    </div>
-                                    <div class="p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Country</span>
-                                        <span class="text-gray-300">{{ $wine->Country ?: '-' }}</span>
-                                    </div>
-                                    <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
-                                        <span class="block font-medium text-gray-200 mb-1.5">Comment</span>
-                                        <span class="text-gray-300">{{ $wine->Comment ?: '-' }}</span>
-                                    </div>
-                                </div>
+                                </form>
                             </div>
                         </div>
                     @endforeach
@@ -618,15 +779,35 @@
                 details.style.transform = 'translateY(0)';
                 if (arrow) arrow.style.transform = 'rotate(180deg)';
                 
-                // Transform filter button to edit button
+                // Transform filter button to edit button and add wine button to save button
                 if (window.innerWidth < 768) { // Only on mobile
+                    const wineId = element.closest('.wine-item').dataset.wineId;
+                    const wineForm = details.querySelector('.wine-edit-form');
+                    
+                    // Set up edit button
                     filterButton.onclick = function() {
-                        const wineId = element.closest('.wine-item').dataset.wineId;
-                        window.location.href = `/wines/${wineId}/edit`;
+                        if (wineForm.classList.contains('editing')) {
+                            cancelEdit(wineForm);
+                        } else {
+                            toggleEditMode(wineForm);
+                        }
                     };
+                    
+                    // Set up save button
+                    addWineButton.onclick = function() {
+                        if (wineForm.classList.contains('editing')) {
+                            wineForm.requestSubmit();
+                        }
+                    };
+                    
+                    // Update icons
                     filterIcon.classList.add('hidden');
                     editIcon.classList.remove('hidden');
                     filterButton.classList.add('bg-[#8B3A44]');
+                    
+                    // Update add wine button icon to checkmark
+                    const addWineIcon = addWineButton.querySelector('svg');
+                    addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />';
                 }
             } else {
                 // Hide details
@@ -635,19 +816,31 @@
                 details.style.transform = 'translateY(-10px)';
                 if (arrow) arrow.style.transform = 'rotate(0deg)';
                 
-                // Transform edit button back to filter button
-                if (window.innerWidth < 768) { // Only on mobile
+                // Reset buttons
+                if (window.innerWidth < 768) {
                     filterButton.onclick = openFilterModal;
+                    addWineButton.onclick = openCreateModal;
+                    
+                    // Reset icons
                     filterIcon.classList.remove('hidden');
                     editIcon.classList.add('hidden');
                     filterButton.classList.remove('bg-[#8B3A44]');
+                    
+                    // Reset add wine button icon
+                    const addWineIcon = addWineButton.querySelector('svg');
+                    addWineIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>';
+                    
+                    // Reset form state
+                    const wineForm = details.querySelector('.wine-edit-form');
+                    if (wineForm) {
+                        wineForm.classList.remove('editing');
+                        cancelEdit(wineForm);
+                    }
                 }
                 
                 // Wait for the animation to complete before hiding
                 setTimeout(() => {
-                    if (details.style.maxHeight === '0px') {
-                        details.classList.add('hidden');
-                    }
+                    details.classList.add('hidden');
                 }, 300);
             }
         }
@@ -1323,6 +1516,125 @@
                 input.style.transform = 'translateY(4px)';
             });
         });
+
+        function toggleEditMode(form) {
+            const viewModeElements = form.querySelectorAll('.view-mode');
+            const editModeElements = form.querySelectorAll('.edit-mode');
+            const filterButton = document.getElementById('filterButton');
+            const editIcon = filterButton.querySelector('#editIcon');
+            const editButton = form.querySelector('.edit-button');
+            const editModeButtons = form.querySelector('.edit-mode-buttons');
+            
+            // Update form state
+            form.classList.add('editing');
+            
+            // Show edit mode
+            viewModeElements.forEach(el => el.classList.add('hidden'));
+            editModeElements.forEach(el => el.classList.remove('hidden'));
+            
+            if (window.innerWidth < 768) {
+                // Mobile view - update filter button to cancel button
+                editIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+            } else {
+                // Desktop view - show edit mode buttons
+                editButton.classList.add('hidden');
+                editModeButtons.classList.remove('hidden');
+            }
+        }
+
+        function cancelEdit(form) {
+            const viewModeElements = form.querySelectorAll('.view-mode');
+            const editModeElements = form.querySelectorAll('.edit-mode');
+            const filterButton = document.getElementById('filterButton');
+            const editIcon = filterButton.querySelector('#editIcon');
+            const editButton = form.querySelector('.edit-button');
+            const editModeButtons = form.querySelector('.edit-mode-buttons');
+            
+            // Update form state
+            form.classList.remove('editing');
+            
+            // Show view mode
+            viewModeElements.forEach(el => el.classList.remove('hidden'));
+            editModeElements.forEach(el => el.classList.add('hidden'));
+            
+            if (window.innerWidth < 768) {
+                // Mobile view - reset filter button to edit icon
+                editIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />';
+            } else {
+                // Desktop view - show edit button
+                editButton.classList.remove('hidden');
+                editModeButtons.classList.add('hidden');
+            }
+        }
+
+        async function handleWineUpdate(event) {
+            event.preventDefault();
+            const form = event.target;
+            const wineId = form.dataset.wineId;
+            const formData = new FormData(form);
+            const data = {};
+            
+            // Convert FormData to object and handle empty values
+            for (let [key, value] of formData.entries()) {
+                if (value === '') {
+                    data[key] = null;
+                } else if (key === 'Price') {
+                    data[key] = value ? parseFloat(value) : null;
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Add required fields that might not be in the form
+            data.Name = form.closest('.wine-item').querySelector('h2').textContent.trim();
+            data.Year = parseInt(form.closest('.wine-item').querySelector('.text-gray-300').textContent.trim());
+            data.Quantity = parseInt(form.closest('.wine-item').querySelector('#quantity-' + wineId).textContent.trim());
+            data.Kind = form.closest('.wine-item').querySelector('.inline-flex').textContent.trim();
+            
+            try {
+                const response = await fetch(`/wines/${wineId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Network response was not ok');
+                }
+
+                const updatedWine = await response.json();
+                
+                // Update the view mode elements with new values
+                const viewModeElements = form.querySelectorAll('.view-mode');
+                viewModeElements.forEach(el => {
+                    const fieldName = el.nextElementSibling.querySelector('input, select, textarea').name;
+                    const value = updatedWine[fieldName];
+                    
+                    if (fieldName === 'Price') {
+                        el.querySelector('span').textContent = value ? '€' + parseFloat(value).toFixed(2) : '-';
+                    } else {
+                        el.querySelector('span').textContent = value || '-';
+                    }
+                });
+
+                // Switch back to view mode
+                cancelEdit(form);
+                
+                // Show success message
+                alert('Wine updated successfully!');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert(error.message || 'Error updating wine. Please try again.');
+            }
+
+            return false;
+        }
     </script>
     @endpush
 

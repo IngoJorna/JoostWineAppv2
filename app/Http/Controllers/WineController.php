@@ -152,6 +152,10 @@ class WineController extends Controller
 
         $wine->update($validated);
 
+        if ($request->wantsJson()) {
+            return response()->json($wine);
+        }
+
         return redirect()->route('wines.show', $wine)
             ->with('success', 'Wine updated successfully.');
     }
