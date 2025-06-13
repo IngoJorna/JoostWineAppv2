@@ -1,4 +1,5 @@
 import './bootstrap';
+import './wine';
 
 import Alpine from 'alpinejs';
 

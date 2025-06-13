@@ -63,7 +63,7 @@
             </form>
         </div>
     </div>
-    <div class="fixed bottom-4 left-0 right-0 text-center text-gray-500 text-sm">
+    <div class="text-center py-2 text-gray-500 text-sm">
         Joost Wine App V2-beta4
     </div>
 </x-guest-layout> 

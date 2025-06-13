@@ -61,9 +61,40 @@ class WineController extends Controller
             $query->where('Price', '<=', $request->price_max);
         }
 
-        // Order preserved wines to the bottom
-        $query->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END")
-              ->orderBy('Name');
+        // Handle sorting
+        $sortBy = $request->get('sort_by', 'Name');
+        $sortDirection = $request->get('sort_direction', 'asc');
+        
+        // Validate sort parameters
+        $allowedSortFields = ['Name', 'Year', 'Price', 'Quantity', 'Winery', 'Kind', 'Type', 'Storage'];
+        $allowedDirections = ['asc', 'desc'];
+        
+        if (!in_array($sortBy, $allowedSortFields)) {
+            $sortBy = 'Name';
+        }
+        
+        if (!in_array($sortDirection, $allowedDirections)) {
+            $sortDirection = 'asc';
+        }
+
+        // Apply custom sorting logic
+        if ($sortBy === 'Storage') {
+            // Special handling for Storage to keep Preserve wines at bottom when sorting by other criteria
+            $query->orderByRaw("CASE 
+                WHEN Storage = 'Preserve' THEN 3 
+                WHEN Storage = 'Archive' THEN 2 
+                ELSE 1 
+            END " . ($sortDirection === 'desc' ? 'DESC' : 'ASC'));
+        } else {
+            // For other fields, first sort by the selected field, then by preserve status
+            $query->orderBy($sortBy, $sortDirection)
+                  ->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END");
+        }
+        
+        // Add secondary sort by Name if not already sorting by Name
+        if ($sortBy !== 'Name') {
+            $query->orderBy('Name', 'asc');
+        }
 
         $wines = $query->get();
 

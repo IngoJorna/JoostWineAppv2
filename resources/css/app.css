@@ -1,3 +1,25 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Filter collapse styles */
+#filterContent {
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+#filterContent.collapsed {
+    max-height: 0 !important;
+    opacity: 0.3;
+}
+
+/* Smooth transitions for collapse button */
+#collapseButton svg {
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Animation for filter and create inputs */
+.filter-input,
+.create-input {
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}

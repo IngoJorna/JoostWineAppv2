@@ -776,8 +776,8 @@
                 </button>
             </div>
         </div>
-        <div class="text-center text-gray-500 text-sm mt-8 mb-4">
-            Joost Wine App V2-beta4
-        </div>
     </div>
-</x-app-layout> 
+    <div class="text-center py-2 text-gray-500 text-sm">
+        Joost Wine App V2-beta4
+    </div>
+</x-app-layout>
