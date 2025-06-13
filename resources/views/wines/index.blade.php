@@ -184,7 +184,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
+                                <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px); transition: all 0.3s ease-in-out, max-height 0.4s ease-in-out;">
                                     <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
                                         <div class="grid grid-cols-2 gap-6 text-sm">
                                             <!-- Grape field spans 2 columns -->
@@ -378,7 +378,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
+                            <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px); transition: all 0.3s ease-in-out, max-height 0.4s ease-in-out;">
                                 <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
                                     <div class="grid grid-cols-2 gap-6 text-sm">
                                         <!-- Grape field spans 2 columns -->
@@ -866,10 +866,13 @@
                     filterButton.classList.add('bg-[#8B3A44]');
                 }
             } else {
-                // Hide details
+                // Hide details with smooth animation
                 details.style.maxHeight = '0';
                 details.style.opacity = '0';
                 details.style.transform = 'translateY(-10px)';
+                details.style.paddingTop = '0';
+                details.style.paddingBottom = '0';
+                details.style.marginTop = '0';
                 if (arrow) arrow.style.transform = 'rotate(0deg)';
                 
                 // Reset buttons
@@ -897,6 +900,10 @@
                 // Wait for the animation to complete before hiding
                 setTimeout(() => {
                     details.classList.add('hidden');
+                    // Reset padding and margin for next opening
+                    details.style.paddingTop = '';
+                    details.style.paddingBottom = '';
+                    details.style.marginTop = '';
                 }, 300);
             }
         }
