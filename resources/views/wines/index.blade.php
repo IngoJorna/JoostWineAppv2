@@ -186,7 +186,7 @@
                                 </div>
                                 <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                     <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
-                                        <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div class="grid grid-cols-2 gap-6 text-sm">
                                             <!-- Grape field spans 2 columns -->
                                             <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                                 <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
@@ -380,7 +380,7 @@
                             </div>
                             <div class="wine-details hidden mt-4 pt-4 border-t border-gray-700 overflow-hidden transition-all duration-300 ease-in-out" style="max-height: 0; opacity: 0; transform: translateY(-10px);">
                                 <form class="wine-edit-form" data-wine-id="{{ $wine->WineId }}" onsubmit="return handleWineUpdate(event)">
-                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="grid grid-cols-2 gap-6 text-sm">
                                         <!-- Grape field spans 2 columns -->
                                         <div class="col-span-2 p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50 hover:bg-[#3D3D3D]/70 transition-colors duration-200">
                                             <span class="block font-medium text-gray-200 mb-1.5">Grape</span>
@@ -840,7 +840,8 @@
             if (details.classList.contains('hidden')) {
                 // Show details
                 details.classList.remove('hidden');
-                details.style.maxHeight = details.scrollHeight + 'px';
+                // Give extra space for potential edit mode
+                details.style.maxHeight = (details.scrollHeight + 200) + 'px';
                 details.style.opacity = '1';
                 details.style.transform = 'translateY(0)';
                 if (arrow) arrow.style.transform = 'rotate(180deg)';
@@ -1596,6 +1597,7 @@
             const editButton = form.querySelector('.edit-button');
             const editModeButtons = form.querySelector('.edit-mode-buttons');
             const addWineButton = document.getElementById('addWineButton');
+            const wineDetails = form.closest('.wine-details');
             
             // Update form state
             form.classList.add('editing');
@@ -1603,6 +1605,13 @@
             // Show edit mode
             viewModeElements.forEach(el => el.classList.add('hidden'));
             editModeElements.forEach(el => el.classList.remove('hidden'));
+            
+            // Expand the details container for edit mode
+            if (wineDetails) {
+                setTimeout(() => {
+                    wineDetails.style.maxHeight = (wineDetails.scrollHeight + 100) + 'px';
+                }, 50);
+            }
             
             if (window.innerWidth < 768) {
                 // Mobile view - update filter button to cancel button
@@ -1631,6 +1640,7 @@
             const editButton = form.querySelector('.edit-button');
             const editModeButtons = form.querySelector('.edit-mode-buttons');
             const addWineButton = document.getElementById('addWineButton');
+            const wineDetails = form.closest('.wine-details');
             
             // Update form state
             form.classList.remove('editing');
@@ -1638,6 +1648,13 @@
             // Show view mode
             viewModeElements.forEach(el => el.classList.remove('hidden'));
             editModeElements.forEach(el => el.classList.add('hidden'));
+            
+            // Resize the details container back to view mode
+            if (wineDetails) {
+                setTimeout(() => {
+                    wineDetails.style.maxHeight = (wineDetails.scrollHeight + 50) + 'px';
+                }, 50);
+            }
             
             if (window.innerWidth < 768) {
                 // Mobile view - reset filter button to edit icon
