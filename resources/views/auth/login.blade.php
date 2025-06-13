@@ -62,8 +62,10 @@
                 </div>
             </form>
         </div>
-    </div>
-    <div class="text-center py-2 text-gray-500 text-sm">
-        Joost Wine App V2-beta4
+        
+        <!-- Version Number -->
+        <div class="text-center py-8">
+            <p class="text-gray-500 text-sm">Joost Wine App V2-beta4</p>
+        </div>
     </div>
 </x-guest-layout> 
