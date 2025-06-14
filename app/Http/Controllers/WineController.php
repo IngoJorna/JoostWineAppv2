@@ -62,37 +62,41 @@ class WineController extends Controller
         }
 
         // Handle sorting
-        $sortBy = $request->get('sort_by', 'Name');
+        $sortBy = $request->get('sort_by');
         $sortDirection = $request->get('sort_direction', 'asc');
         
         // Validate sort parameters
         $allowedSortFields = ['Name', 'Year', 'Price', 'Quantity', 'Winery', 'Kind', 'Type', 'Storage'];
         $allowedDirections = ['asc', 'desc'];
         
-        if (!in_array($sortBy, $allowedSortFields)) {
-            $sortBy = 'Name';
+        if ($sortBy && !in_array($sortBy, $allowedSortFields)) {
+            $sortBy = null;
         }
         
         if (!in_array($sortDirection, $allowedDirections)) {
             $sortDirection = 'asc';
         }
 
-        // Apply custom sorting logic
+        // Apply custom sorting logic - Always put Preserve wines at the bottom
         if ($sortBy === 'Storage') {
-            // Special handling for Storage to keep Preserve wines at bottom when sorting by other criteria
+            // Special handling for Storage sorting
             $query->orderByRaw("CASE 
                 WHEN Storage = 'Preserve' THEN 3 
                 WHEN Storage = 'Archive' THEN 2 
                 ELSE 1 
             END " . ($sortDirection === 'desc' ? 'DESC' : 'ASC'));
+        } elseif ($sortBy) {
+            // For all other fields, sort by the selected field first, then always put Preserve wines at bottom
+            $query->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END ASC")
+                  ->orderBy($sortBy, $sortDirection);
         } else {
-            // For other fields, first sort by the selected field, then by preserve status
-            $query->orderBy($sortBy, $sortDirection)
-                  ->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END");
+            // Default sorting when no sort is specified - Preserve wines at bottom, then by Name
+            $query->orderByRaw("CASE WHEN Storage = 'Preserve' THEN 1 ELSE 0 END ASC")
+                  ->orderBy('Name', 'asc');
         }
         
         // Add secondary sort by Name if not already sorting by Name
-        if ($sortBy !== 'Name') {
+        if ($sortBy && $sortBy !== 'Name') {
             $query->orderBy('Name', 'asc');
         }
 

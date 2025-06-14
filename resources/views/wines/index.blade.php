@@ -916,6 +916,229 @@
     </div>
 
     @push('scripts')
+    <style>
+        /* OnePlus 13 Specific Optimizations */
+        @media screen and (max-width: 430px) and (min-height: 900px) and (max-height: 1000px) {
+            /* OnePlus 13 Portrait Mode - 6.82" display with 19.8:9 aspect ratio */
+            
+            /* Optimize header spacing for tall screen */
+            .min-h-screen {
+                min-height: 100vh;
+            }
+            
+            /* Adjust wine item spacing for better content density */
+            .space-y-6 > * + * {
+                margin-top: 1rem;
+            }
+            
+            /* Optimize filter modal for OnePlus 13's tall screen */
+            #filterModal .bg-\[#722F37\] {
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+            
+            /* Better touch targets for OnePlus 13 */
+            .wine-item {
+                min-height: 120px;
+                padding: 1.25rem;
+            }
+            
+            /* Optimize quantity controls for easier thumb reach */
+            .wine-item .flex.items-center.space-x-2 button {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1.125rem;
+            }
+            
+            /* Adjust modal positioning for OnePlus 13's tall screen */
+            .fixed.inset-0.flex.items-center.justify-center {
+                padding: 1rem 0.75rem;
+            }
+            
+            /* Optimize preset filters modal for tall screen */
+            #presetFiltersModal .max-w-4xl {
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            /* Better spacing for filter tags */
+            .flex.flex-wrap.gap-2 {
+                gap: 0.375rem;
+            }
+            
+            /* Optimize create/filter panels for OnePlus 13 */
+            #filterPanel, #createPanel {
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            /* Adjust grid layouts for better content flow */
+            .grid.grid-cols-2.gap-3 {
+                gap: 0.75rem;
+            }
+            
+            /* Optimize text sizes for OnePlus 13's high DPI */
+            .text-2xl {
+                font-size: 1.375rem;
+                line-height: 1.75rem;
+            }
+            
+            .text-xl {
+                font-size: 1.125rem;
+                line-height: 1.5rem;
+            }
+            
+            /* Better button sizing for OnePlus 13 touch experience */
+            .px-4.py-2 {
+                padding: 0.625rem 1rem;
+            }
+            
+            /* Optimize wine details layout for tall screen */
+            .wine-details .grid.grid-cols-2.gap-6 {
+                gap: 1rem;
+            }
+            
+            /* Adjust floating action buttons position */
+            .fixed.bottom-6 {
+                bottom: 1.5rem;
+            }
+            
+            /* Optimize search bar for OnePlus 13 */
+            input[type="text"], input[type="number"], select, textarea {
+                min-height: 2.75rem;
+                font-size: 1rem;
+            }
+        }
+        
+        /* OnePlus 13 Landscape Mode Optimizations */
+        @media screen and (max-width: 1000px) and (min-width: 900px) and (max-height: 430px) {
+            /* OnePlus 13 Landscape Mode */
+            
+            /* Adjust layout for landscape orientation */
+            .sm\:hidden {
+                display: block !important;
+            }
+            
+            .hidden.sm\:flex {
+                display: none !important;
+            }
+            
+            /* Optimize wine list for landscape */
+            .space-y-6 > * + * {
+                margin-top: 0.75rem;
+            }
+            
+            /* Compact wine items for landscape */
+            .wine-item {
+                padding: 1rem;
+            }
+            
+            /* Adjust modal sizing for landscape */
+            .fixed.inset-0.flex.items-center.justify-center {
+                padding: 0.5rem;
+            }
+            
+            /* Optimize filter panel for landscape */
+            #filterPanel, #createPanel {
+                max-height: 70vh;
+                width: calc(100vw - 2rem);
+            }
+            
+            /* Better grid layout for landscape */
+            .grid.grid-cols-2 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            
+            /* Adjust floating buttons for landscape */
+            .fixed.bottom-6.left-6.right-6 {
+                bottom: 1rem;
+                left: 1rem;
+                right: 1rem;
+            }
+        }
+        
+        /* High DPI optimizations for OnePlus 13's 510 PPI display */
+        @media screen and (-webkit-min-device-pixel-ratio: 3), 
+               screen and (min-resolution: 3dppx) {
+            /* Sharper borders and shadows for high DPI */
+            .border {
+                border-width: 0.5px;
+            }
+            
+            .shadow-lg {
+                box-shadow: 0 5px 15px -3px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            
+            .shadow-2xl {
+                box-shadow: 0 12px 50px -12px rgba(0, 0, 0, 0.25);
+            }
+            
+            /* Optimize text rendering for high DPI */
+            body {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                text-rendering: optimizeLegibility;
+            }
+        }
+        
+        /* OnePlus 13 specific viewport optimizations */
+        @media screen and (device-width: 430px) and (device-height: 932px) {
+            /* Exact OnePlus 13 dimensions optimization */
+            
+            /* Optimize for the exact screen real estate */
+            .max-w-7xl {
+                max-width: 100%;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+            
+            /* Better use of screen width */
+            .mx-2.sm\:mx-4 {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+            }
+            
+            /* Optimize wine item layout for exact screen width */
+            .wine-item .flex.justify-between.items-center {
+                flex-wrap: nowrap;
+                gap: 0.5rem;
+            }
+            
+            /* Better modal sizing for exact dimensions */
+            .max-w-md {
+                max-width: calc(100vw - 2rem);
+            }
+            
+            /* Optimize filter grid for OnePlus 13 width */
+            .grid.grid-cols-2.gap-3 {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+        }
+        
+        /* OnePlus 13 safe area optimizations for notch/camera cutout */
+        @supports (padding: max(0px)) {
+            @media screen and (max-width: 430px) {
+                .fixed.bottom-6 {
+                    bottom: max(1.5rem, env(safe-area-inset-bottom));
+                    padding-bottom: env(safe-area-inset-bottom);
+                }
+                
+                .py-4 {
+                    padding-top: max(1rem, env(safe-area-inset-top));
+                    padding-bottom: 1rem;
+                }
+                
+                /* Ensure modals respect safe areas */
+                .fixed.inset-0 {
+                    top: env(safe-area-inset-top);
+                    bottom: env(safe-area-inset-bottom);
+                    left: env(safe-area-inset-left);
+                    right: env(safe-area-inset-right);
+                }
+            }
+        }
+    </style>
     <script>
         // Add this at the beginning of your script section
         function toggleWineDetails(element) {
@@ -1185,9 +1408,12 @@
             // Filter and sort visible wines
             const visibleWines = mobileWineItems.filter(item => item.style.display !== 'none');
             
-            // Sort if sorting is enabled
+            // Sort if sorting is enabled, or apply default Preserve-at-bottom sorting
             if (filters.sort_by && filters.sort_direction && visibleWines.length > 0) {
                 sortMobileWines(visibleWines, filters.sort_by, filters.sort_direction);
+            } else if (visibleWines.length > 0) {
+                // Default sorting: Preserve wines at bottom, then by Name
+                sortMobileWines(visibleWines, 'Name', 'asc');
             }
         }
 
@@ -1197,6 +1423,18 @@
             
             // Sort the wines array
             wines.sort((a, b) => {
+                // First priority: Always put Preserve wines at the bottom
+                const storageA = a.dataset.storage || '';
+                const storageB = b.dataset.storage || '';
+                
+                if (storageA === 'Preserve' && storageB !== 'Preserve') {
+                    return 1; // A goes after B (A is Preserve, B is not)
+                }
+                if (storageB === 'Preserve' && storageA !== 'Preserve') {
+                    return -1; // B goes after A (B is Preserve, A is not)
+                }
+                
+                // If both are Preserve or both are not Preserve, sort by the selected criteria
                 let valueA, valueB;
                 
                 switch(sortBy) {
@@ -1395,9 +1633,12 @@
                 }
             });
             
-            // Sort visible wines if sorting is enabled
+            // Sort visible wines if sorting is enabled, or apply default Preserve-at-bottom sorting
             if (filters.sort_by && filters.sort_direction && visibleWines.length > 0) {
                 sortWines(visibleWines, filters.sort_by, filters.sort_direction);
+            } else if (visibleWines.length > 0) {
+                // Default sorting: Preserve wines at bottom, then by Name
+                sortWines(visibleWines, 'Name', 'asc');
             }
         }
 
@@ -1407,6 +1648,18 @@
             
             // Sort the wines array
             wines.sort((a, b) => {
+                // First priority: Always put Preserve wines at the bottom
+                const storageA = a.dataset.storage || '';
+                const storageB = b.dataset.storage || '';
+                
+                if (storageA === 'Preserve' && storageB !== 'Preserve') {
+                    return 1; // A goes after B (A is Preserve, B is not)
+                }
+                if (storageB === 'Preserve' && storageA !== 'Preserve') {
+                    return -1; // B goes after A (B is Preserve, A is not)
+                }
+                
+                // If both are Preserve or both are not Preserve, sort by the selected criteria
                 let valueA, valueB;
                 
                 switch(sortBy) {
@@ -2505,8 +2758,11 @@
             // Clear current filters first
             resetFilters();
             
-            // Apply preset filters
+            // Apply preset filters in two passes to handle sort dependencies
+            // First pass: Apply all filters except sort_direction
             Object.entries(preset.filters).forEach(([key, value]) => {
+                if (key === 'sort_direction') return; // Skip sort_direction in first pass
+                
                 const desktopInput = document.querySelector(`#filterForm [name="${key}"]`);
                 const mobileInput = document.querySelector(`#mobileFilterForm [name="${key}"]`);
                 const searchInput = document.getElementById('searchInputDesktop');
@@ -2528,10 +2784,26 @@
                 }
             });
             
-            // Trigger filter update
-            handleDesktopFilter();
-            handleFilter();
-            updateActiveFiltersSummary();
+            // Second pass: Apply sort_direction after sort_by options are updated
+            if (preset.filters.sort_direction) {
+                const desktopSortDirection = document.getElementById('sort_direction');
+                const mobileSortDirection = document.getElementById('mobile_sort_direction');
+                
+                if (desktopSortDirection) {
+                    desktopSortDirection.value = preset.filters.sort_direction;
+                }
+                if (mobileSortDirection) {
+                    mobileSortDirection.value = preset.filters.sort_direction;
+                }
+            }
+            
+            // Add a small delay to ensure all DOM updates are complete
+            setTimeout(() => {
+                // Trigger filter update
+                handleDesktopFilter();
+                handleFilter();
+                updateActiveFiltersSummary();
+            }, 50);
             
             closePresetFiltersModal();
             showNotification(`Applied preset: ${preset.name}`, 'success');
@@ -2643,8 +2915,11 @@
                 const defaultPreset = presets.find(p => p.is_default);
                 
                 if (defaultPreset) {
-                    // Apply default preset filters
+                    // Apply default preset filters in two passes to handle sort dependencies
+                    // First pass: Apply all filters except sort_direction
                     Object.entries(defaultPreset.filters).forEach(([key, value]) => {
+                        if (key === 'sort_direction') return; // Skip sort_direction in first pass
+                        
                         const desktopInput = document.querySelector(`#filterForm [name="${key}"]`);
                         const mobileInput = document.querySelector(`#mobileFilterForm [name="${key}"]`);
                         const searchInput = document.getElementById('searchInputDesktop');
@@ -2665,6 +2940,19 @@
                             }
                         }
                     });
+                    
+                    // Second pass: Apply sort_direction after sort_by options are updated
+                    if (defaultPreset.filters.sort_direction) {
+                        const desktopSortDirection = document.getElementById('sort_direction');
+                        const mobileSortDirection = document.getElementById('mobile_sort_direction');
+                        
+                        if (desktopSortDirection) {
+                            desktopSortDirection.value = defaultPreset.filters.sort_direction;
+                        }
+                        if (mobileSortDirection) {
+                            mobileSortDirection.value = defaultPreset.filters.sort_direction;
+                        }
+                    }
                     
                     // Trigger filter update
                     setTimeout(() => {
