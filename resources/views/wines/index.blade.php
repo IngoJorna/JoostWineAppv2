@@ -1095,6 +1095,15 @@
                     if (desktopSortDirection) desktopSortDirection.value = currentSortDirection;
                     if (mobileSortDirection) mobileSortDirection.value = currentSortDirection;
                 }
+            } else {
+                // Load default preset if no URL parameters are present
+                const hasUrlParams = window.location.search.includes('year=') || 
+                                   window.location.search.includes('kind=') || 
+                                   window.location.search.includes('sort_by=');
+                
+                if (!hasUrlParams) {
+                    loadDefaultPreset();
+                }
             }
         });
 
@@ -1439,16 +1448,34 @@
         function addDesktopFilterListeners() {
             const filterInputs = document.querySelectorAll('#filterForm input, #filterForm select');
             filterInputs.forEach(input => {
-                input.addEventListener('input', handleDesktopFilter);
+                input.addEventListener('input', () => {
+                    handleDesktopFilter();
+                    // Update active filters display if modal is open
+                    if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                        updateActiveFiltersDisplay();
+                    }
+                });
                 if (input.tagName === 'SELECT') {
-                    input.addEventListener('change', handleDesktopFilter);
+                    input.addEventListener('change', () => {
+                        handleDesktopFilter();
+                        // Update active filters display if modal is open
+                        if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                            updateActiveFiltersDisplay();
+                        }
+                    });
                 }
             });
         }
 
         // Initialize desktop filter listeners
         if (searchInputDesktop) {
-            searchInputDesktop.addEventListener('input', handleDesktopFilter);
+            searchInputDesktop.addEventListener('input', () => {
+                handleDesktopFilter();
+                // Update active filters display if modal is open
+                if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                    updateActiveFiltersDisplay();
+                }
+            });
         }
         addDesktopFilterListeners();
 
@@ -1582,28 +1609,68 @@
             const mobileList = document.getElementById('mobileActiveFiltersList');
             const clearFiltersButton = document.getElementById('clearFiltersButton');
             const mobileClearFiltersButton = document.getElementById('mobileClearFiltersButton');
-            const form = document.getElementById('mobileFilterForm');
             const activeFilters = [];
 
-            // Get sorting values
-            const sortBy = document.getElementById('mobile_sort_by')?.value || '';
-            const sortDirection = document.getElementById('mobile_sort_direction')?.value || '';
+            // Get sorting values from both desktop and mobile
+            const desktopSortBy = document.getElementById('sort_by')?.value || '';
+            const desktopSortDirection = document.getElementById('sort_direction')?.value || '';
+            const mobileSortBy = document.getElementById('mobile_sort_by')?.value || '';
+            const mobileSortDirection = document.getElementById('mobile_sort_direction')?.value || '';
+            
+            // Use desktop values if available, otherwise mobile values
+            const sortBy = desktopSortBy || mobileSortBy;
+            const sortDirection = desktopSortDirection || mobileSortDirection;
 
-            // Get all form inputs except sorting
-            const inputs = form.querySelectorAll('input, select');
-            inputs.forEach(input => {
-                if (input.value && input.value !== '' && 
-                    input.name !== 'sort_by' && input.name !== 'sort_direction') {
-                    let label = input.previousElementSibling?.textContent || input.name;
-                    let value = input.value;
-                    
-                    activeFilters.push({
-                        name: label,
-                        value: value,
-                        input: input
-                    });
-                }
-            });
+            // Get all desktop form inputs except sorting
+            const desktopForm = document.getElementById('filterForm');
+            if (desktopForm) {
+                const desktopInputs = desktopForm.querySelectorAll('input, select');
+                desktopInputs.forEach(input => {
+                    if (input.value && input.value !== '' && 
+                        input.name !== 'sort_by' && input.name !== 'sort_direction') {
+                        let label = input.previousElementSibling?.textContent || input.name;
+                        let value = input.value;
+                        
+                        activeFilters.push({
+                            name: label,
+                            value: value,
+                            input: input,
+                            inputId: input.id
+                        });
+                    }
+                });
+            }
+
+            // Get mobile form inputs except sorting (if desktop didn't have values)
+            const mobileForm = document.getElementById('mobileFilterForm');
+            if (mobileForm && activeFilters.length === 0) {
+                const mobileInputs = mobileForm.querySelectorAll('input, select');
+                mobileInputs.forEach(input => {
+                    if (input.value && input.value !== '' && 
+                        input.name !== 'sort_by' && input.name !== 'sort_direction') {
+                        let label = input.previousElementSibling?.textContent || input.name;
+                        let value = input.value;
+                        
+                        activeFilters.push({
+                            name: label,
+                            value: value,
+                            input: input,
+                            inputId: input.id
+                        });
+                    }
+                });
+            }
+
+            // Check for search input
+            const searchInputDesktop = document.getElementById('searchInputDesktop');
+            if (searchInputDesktop && searchInputDesktop.value) {
+                activeFilters.push({
+                    name: 'Search',
+                    value: searchInputDesktop.value,
+                    input: searchInputDesktop,
+                    inputId: 'searchInputDesktop'
+                });
+            }
 
             // Add combined sorting filter if both category and direction are selected
             if (sortBy && sortDirection) {
@@ -1620,9 +1687,9 @@
             const filterTags = activeFilters.map(filter => {
                 if (filter.isSortFilter) {
                     return `
-                        <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
+                        <div class="flex items-center space-x-2 px-3 py-1 bg-[#722F37] text-white rounded-full text-sm">
                             <span>${filter.value}</span>
-                            <button onclick="clearSortFilter()" class="text-gray-400 hover:text-white">
+                            <button onclick="clearSortFilter()" class="text-gray-200 hover:text-white">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                 </svg>
@@ -1633,7 +1700,7 @@
                     return `
                         <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
                             <span>${filter.name}: ${filter.value}</span>
-                            <button onclick="removeFilter('${filter.input.id}')" class="text-gray-400 hover:text-white">
+                            <button onclick="removeFilter('${filter.inputId}')" class="text-gray-400 hover:text-white">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                 </svg>
@@ -1643,16 +1710,16 @@
                 }
             }).join('');
 
-            desktopList.innerHTML = filterTags;
-            mobileList.innerHTML = filterTags;
+            if (desktopList) desktopList.innerHTML = filterTags;
+            if (mobileList) mobileList.innerHTML = filterTags;
 
             // Show/hide clear filters button based on active filters
             if (activeFilters.length > 0) {
-                clearFiltersButton.classList.remove('hidden');
-                mobileClearFiltersButton.classList.remove('hidden');
+                if (clearFiltersButton) clearFiltersButton.classList.remove('hidden');
+                if (mobileClearFiltersButton) mobileClearFiltersButton.classList.remove('hidden');
             } else {
-                clearFiltersButton.classList.add('hidden');
-                mobileClearFiltersButton.classList.add('hidden');
+                if (clearFiltersButton) clearFiltersButton.classList.add('hidden');
+                if (mobileClearFiltersButton) mobileClearFiltersButton.classList.add('hidden');
             }
         }
 
@@ -1682,8 +1749,28 @@
             const input = document.getElementById(inputId);
             if (input) {
                 input.value = '';
+                
+                // Also clear the corresponding mobile/desktop input
+                if (inputId.startsWith('mobile_')) {
+                    const desktopId = inputId.replace('mobile_', '');
+                    const desktopInput = document.getElementById(desktopId);
+                    if (desktopInput) desktopInput.value = '';
+                } else if (inputId === 'searchInputDesktop') {
+                    // Handle search input
+                } else {
+                    const mobileId = 'mobile_' + inputId;
+                    const mobileInput = document.getElementById(mobileId);
+                    if (mobileInput) mobileInput.value = '';
+                }
+                
+                handleDesktopFilter();
                 handleFilter();
                 updateActiveFiltersSummary();
+                
+                // Update active filters display if modal is open
+                if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                    updateActiveFiltersDisplay();
+                }
             }
         }
 
@@ -1904,6 +1991,10 @@
                 input.addEventListener('input', () => {
                     handleFilter();
                     updateActiveFiltersSummary();
+                    // Update active filters display if modal is open
+                    if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                        updateActiveFiltersDisplay();
+                    }
                 });
                 
                 // For select elements, we still need the change event
@@ -1911,6 +2002,10 @@
                     input.addEventListener('change', () => {
                         handleFilter();
                         updateActiveFiltersSummary();
+                        // Update active filters display if modal is open
+                        if (!document.getElementById('presetFiltersModal').classList.contains('hidden')) {
+                            updateActiveFiltersDisplay();
+                        }
                     });
                 }
             });
@@ -2191,8 +2286,456 @@
 
             return false;
         }
+
+        // Preset Filters Functionality
+        let presetFilters = [];
+
+        async function openPresetFiltersModal() {
+            document.getElementById('presetFiltersModal').classList.remove('hidden');
+            await loadPresetFilters();
+            updateActiveFiltersDisplay();
+        }
+
+        function closePresetFiltersModal() {
+            document.getElementById('presetFiltersModal').classList.add('hidden');
+            document.getElementById('newPresetName').value = '';
+            document.getElementById('setAsDefault').checked = false;
+        }
+
+        async function loadPresetFilters() {
+            try {
+                const response = await fetch('/preset-filters');
+                presetFilters = await response.json();
+                renderPresetFilters();
+            } catch (error) {
+                console.error('Error loading preset filters:', error);
+            }
+        }
+
+        function renderPresetFilters() {
+            const presetsList = document.getElementById('presetsList');
+            const noPresetsMessage = document.getElementById('noPresetsMessage');
+
+            if (presetFilters.length === 0) {
+                presetsList.innerHTML = '';
+                noPresetsMessage.classList.remove('hidden');
+                return;
+            }
+
+            noPresetsMessage.classList.add('hidden');
+            presetsList.innerHTML = presetFilters.map(preset => `
+                <div onclick="applyPresetFilter(${preset.id})" class="preset-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-pointer relative border border-gray-700 hover:border-[#722F37]">
+                    <!-- Delete X button -->
+                    <button onclick="event.stopPropagation(); deletePresetFilter(${preset.id})" 
+                        class="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors duration-200 z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Preset Name -->
+                    <div class="mb-4 pr-8">
+                        <h2 class="text-xl sm:text-2xl font-semibold text-white">
+                            ${preset.name}
+                        </h2>
+                    </div>
+                    
+                    <!-- Bottom Row: Default badge, separator, and filter tags -->
+                    <div class="flex items-center space-x-4">
+                        ${preset.is_default ? `
+                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#722F37] text-white">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Default
+                            </span>
+                            <div class="w-px h-4 bg-gray-600"></div>
+                        ` : ''}
+                        <div class="flex flex-wrap gap-2">
+                            ${getFilterTags(preset.filters)}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getFilterSummary(filters) {
+            const activeFilters = [];
+            
+            Object.entries(filters).forEach(([key, value]) => {
+                if (value && value !== '') {
+                    if (key === 'sort_by' && filters.sort_direction) {
+                        const sortText = getSortDisplayText(value, filters.sort_direction);
+                        activeFilters.push(sortText);
+                    } else if (key !== 'sort_direction') {
+                        const displayKey = key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ');
+                        activeFilters.push(`${displayKey}: ${value}`);
+                    }
+                }
+            });
+            
+            return activeFilters.length > 0 ? activeFilters.join(', ') : 'No filters applied';
+        }
+
+        function getFilterTags(filters) {
+            const filterTags = [];
+            
+            Object.entries(filters).forEach(([key, value]) => {
+                if (value && value !== '') {
+                    if (key === 'sort_by' && filters.sort_direction) {
+                        const sortText = getSortDisplayText(value, filters.sort_direction);
+                        filterTags.push(`<div class="flex items-center space-x-2 px-3 py-1 bg-[#722F37] text-white rounded-full text-sm">${sortText}</div>`);
+                    } else if (key !== 'sort_direction') {
+                        const displayKey = key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ');
+                        filterTags.push(`<div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">${displayKey}: ${value}</div>`);
+                    }
+                }
+            });
+            
+            return filterTags.join('');
+        }
+
+        function getCurrentFilters() {
+            const filters = {};
+            
+            // Desktop filters
+            const desktopInputs = document.querySelectorAll('#filterForm input, #filterForm select');
+            desktopInputs.forEach(input => {
+                if (input.value && input.value !== '') {
+                    filters[input.name] = input.value;
+                }
+            });
+            
+            // Search input
+            const searchInput = document.getElementById('searchInputDesktop');
+            if (searchInput && searchInput.value) {
+                filters.search = searchInput.value;
+            }
+            
+            // If no desktop filters, check mobile filters
+            if (Object.keys(filters).length === 0) {
+                const mobileInputs = document.querySelectorAll('#mobileFilterForm input, #mobileFilterForm select');
+                mobileInputs.forEach(input => {
+                    if (input.value && input.value !== '') {
+                        filters[input.name] = input.value;
+                    }
+                });
+            }
+            
+            return filters;
+        }
+
+        function updateActiveFiltersDisplay() {
+            const filters = getCurrentFilters();
+            const activeFiltersDisplay = document.getElementById('activeFiltersDisplay');
+            
+            if (Object.keys(filters).length === 0) {
+                activeFiltersDisplay.innerHTML = '<span class="text-gray-500 italic">No filters currently active</span>';
+                return;
+            }
+            
+            const filterTags = [];
+            Object.entries(filters).forEach(([key, value]) => {
+                if (value && value !== '') {
+                    if (key === 'sort_by' && filters.sort_direction) {
+                        const sortText = getSortDisplayText(value, filters.sort_direction);
+                        filterTags.push(`<span class="inline-block px-2 py-1 bg-[#722F37] text-white rounded text-xs mr-1 mb-1">${sortText}</span>`);
+                    } else if (key !== 'sort_direction') {
+                        const displayKey = key.charAt(0).toUpperCase() + key.slice(1).replace('_', ' ');
+                        filterTags.push(`<span class="inline-block px-2 py-1 bg-[#3D3D3D] text-white rounded text-xs mr-1 mb-1">${displayKey}: ${value}</span>`);
+                    }
+                }
+            });
+            
+            activeFiltersDisplay.innerHTML = filterTags.length > 0 ? filterTags.join('') : '<span class="text-gray-500 italic">No filters currently active</span>';
+        }
+
+        async function saveCurrentFilters() {
+            const name = document.getElementById('newPresetName').value.trim();
+            const isDefault = document.getElementById('setAsDefault').checked;
+            
+            if (!name) {
+                showNotification('Please enter a name for the preset filter.', 'error');
+                return;
+            }
+            
+            const filters = getCurrentFilters();
+            
+            // Check if there are any active filters
+            if (Object.keys(filters).length === 0) {
+                showNotification('No filters are currently active. Please apply some filters before saving a preset.', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/preset-filters', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        filters: filters,
+                        is_default: isDefault
+                    })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('newPresetName').value = '';
+                    document.getElementById('setAsDefault').checked = false;
+                    await loadPresetFilters();
+                    updateActiveFiltersDisplay();
+                    
+                    // Show success message
+                    showNotification('Preset filter saved successfully!', 'success');
+                } else {
+                    throw new Error('Failed to save preset filter');
+                }
+            } catch (error) {
+                console.error('Error saving preset filter:', error);
+                showNotification('Failed to save preset filter. Please try again.', 'error');
+            }
+        }
+
+        async function applyPresetFilter(presetId) {
+            const preset = presetFilters.find(p => p.id === presetId);
+            if (!preset) return;
+            
+            // Clear current filters first
+            resetFilters();
+            
+            // Apply preset filters
+            Object.entries(preset.filters).forEach(([key, value]) => {
+                const desktopInput = document.querySelector(`#filterForm [name="${key}"]`);
+                const mobileInput = document.querySelector(`#mobileFilterForm [name="${key}"]`);
+                const searchInput = document.getElementById('searchInputDesktop');
+                
+                if (key === 'search' && searchInput) {
+                    searchInput.value = value;
+                } else if (desktopInput) {
+                    desktopInput.value = value;
+                    if (desktopInput.tagName === 'SELECT' && key === 'sort_by') {
+                        updateSortDirectionOptions();
+                    }
+                }
+                
+                if (mobileInput) {
+                    mobileInput.value = value;
+                    if (mobileInput.tagName === 'SELECT' && key === 'sort_by') {
+                        updateMobileSortDirectionOptions();
+                    }
+                }
+            });
+            
+            // Trigger filter update
+            handleDesktopFilter();
+            handleFilter();
+            updateActiveFiltersSummary();
+            
+            closePresetFiltersModal();
+            showNotification(`Applied preset: ${preset.name}`, 'success');
+        }
+
+        async function setDefaultPreset(presetId) {
+            try {
+                const response = await fetch(`/preset-filters/${presetId}/default`, {
+                    method: 'PATCH',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                });
+                
+                if (response.ok) {
+                    await loadPresetFilters();
+                    showNotification('Default preset updated!', 'success');
+                } else {
+                    throw new Error('Failed to set default preset');
+                }
+            } catch (error) {
+                console.error('Error setting default preset:', error);
+                showNotification('Failed to set default preset. Please try again.', 'error');
+            }
+        }
+
+        async function clearDefaultPreset() {
+            try {
+                const response = await fetch('/preset-filters-default', {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                });
+                
+                if (response.ok) {
+                    await loadPresetFilters();
+                    showNotification('Default preset cleared!', 'success');
+                } else {
+                    throw new Error('Failed to clear default preset');
+                }
+            } catch (error) {
+                console.error('Error clearing default preset:', error);
+                showNotification('Failed to clear default preset. Please try again.', 'error');
+            }
+        }
+
+        async function deletePresetFilter(presetId) {
+            const preset = presetFilters.find(p => p.id === presetId);
+            if (!preset) return;
+            
+            if (!confirm(`Are you sure you want to delete the preset "${preset.name}"?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/preset-filters/${presetId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                    }
+                });
+                
+                if (response.ok) {
+                    await loadPresetFilters();
+                    showNotification('Preset filter deleted!', 'success');
+                } else {
+                    throw new Error('Failed to delete preset filter');
+                }
+            } catch (error) {
+                console.error('Error deleting preset filter:', error);
+                showNotification('Failed to delete preset filter. Please try again.', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            // Simple console log instead of toast notifications
+            console.log(`${type.toUpperCase()}: ${message}`);
+        }
+
+        // Load default preset on page load
+        async function loadDefaultPreset() {
+            try {
+                const response = await fetch('/preset-filters');
+                const presets = await response.json();
+                const defaultPreset = presets.find(p => p.is_default);
+                
+                if (defaultPreset) {
+                    // Apply default preset filters
+                    Object.entries(defaultPreset.filters).forEach(([key, value]) => {
+                        const desktopInput = document.querySelector(`#filterForm [name="${key}"]`);
+                        const mobileInput = document.querySelector(`#mobileFilterForm [name="${key}"]`);
+                        const searchInput = document.getElementById('searchInputDesktop');
+                        
+                        if (key === 'search' && searchInput) {
+                            searchInput.value = value;
+                        } else if (desktopInput) {
+                            desktopInput.value = value;
+                            if (desktopInput.tagName === 'SELECT' && key === 'sort_by') {
+                                updateSortDirectionOptions();
+                            }
+                        }
+                        
+                        if (mobileInput) {
+                            mobileInput.value = value;
+                            if (mobileInput.tagName === 'SELECT' && key === 'sort_by') {
+                                updateMobileSortDirectionOptions();
+                            }
+                        }
+                    });
+                    
+                    // Trigger filter update
+                    setTimeout(() => {
+                        handleDesktopFilter();
+                        handleFilter();
+                        updateActiveFiltersSummary();
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('Error loading default preset:', error);
+            }
+        }
     </script>
     @endpush
+
+    <!-- Preset Filters Modal -->
+    <div id="presetFiltersModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
+        <div class="bg-[#2D2D2D] rounded-lg shadow-2xl p-4 sm:p-6 max-w-4xl w-full mx-2 sm:mx-4 max-h-[95vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 sm:mb-6">
+                <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Preset Filters</span>
+                    <span class="sm:hidden">Presets</span>
+                </h2>
+                <button onclick="closePresetFiltersModal()" class="text-gray-400 hover:text-white transition-colors duration-200">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Active Filters Display -->
+            <div class="mb-6 p-3 sm:p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50">
+                <h3 class="text-sm sm:text-base font-medium text-gray-200 mb-2 flex items-center">
+                    <svg class="w-4 h-4 mr-2 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Active Filters to Save
+                </h3>
+                <div id="activeFiltersDisplay" class="text-sm text-gray-400">
+                    <!-- Active filters will be displayed here -->
+                </div>
+            </div>
+
+            <!-- Save Current Filters Section -->
+            <div class="mb-6 sm:mb-8 p-3 sm:p-4 bg-[#3D3D3D]/50 rounded-lg border border-gray-600/50">
+                <h3 class="text-base sm:text-lg font-semibold text-white mb-3 flex items-center">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Save Current Filters
+                </h3>
+                <div class="space-y-3">
+                    <input type="text" id="newPresetName" placeholder="Enter preset name..." 
+                        class="w-full bg-[#2D2D2D] text-white rounded-lg px-3 sm:px-4 py-2 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#722F37] focus:border-[#722F37] text-sm sm:text-base">
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" id="setAsDefault" class="mr-2 rounded border-gray-600 bg-[#2D2D2D] text-[#722F37] focus:ring-[#722F37]">
+                        <label for="setAsDefault" class="text-gray-300 text-xs sm:text-sm">Set as default filter on login</label>
+                    </div>
+                    
+                    <button onclick="saveCurrentFilters()" 
+                        class="w-full px-4 sm:px-6 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Save</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Existing Presets Section -->
+            <div>
+                <h3 class="text-base sm:text-lg font-semibold text-white mb-4 flex items-center">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                    </svg>
+                    Your Presets
+                </h3>
+                <div id="presetsList" class="space-y-3">
+                    <!-- Presets will be loaded here -->
+                </div>
+                <div id="noPresetsMessage" class="text-center py-6 sm:py-8 text-gray-400 hidden">
+                    <svg class="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    <p class="text-sm sm:text-base">No preset filters saved yet.</p>
+                    <p class="text-xs sm:text-sm mt-1">Save your current filters above to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Zero Quantity Warning Modal -->
     <div id="zeroQuantityModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
