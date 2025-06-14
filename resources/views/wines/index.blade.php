@@ -6,7 +6,7 @@
                 <!-- Search Bar -->
                 <div class="flex-1">
                     <input type="text" id="searchInputDesktop" placeholder="Search wines..." 
-                        class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-gray-500">
+                        class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#722F37]">
                 </div>
                 
                 <!-- Action Buttons -->
