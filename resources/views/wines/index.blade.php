@@ -911,7 +911,7 @@
         
         <!-- Version Number -->
         <div class="text-center py-8">
-            <p class="text-gray-500 text-sm">Joost Wine App V2-beta4</p>
+            <p class="text-gray-500 text-sm">Joost Wine App V2</p>
         </div>
     </div>
 

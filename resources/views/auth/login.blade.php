@@ -68,7 +68,7 @@
         
         <!-- Version Number Footer -->
         <div class="text-center pb-4">
-            <p class="text-gray-500 text-sm">Joost Wine App V2-beta4</p>
+            <p class="text-gray-500 text-sm">Joost Wine App V2</p>
         </div>
     </div>
 </x-guest-layout> 
