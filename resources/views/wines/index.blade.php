@@ -35,6 +35,35 @@
                         </div>
 
                         <form id="filterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-6">
+                            <!-- Sorting Controls -->
+                            <div class="border-b border-gray-600 pb-4 mb-6">
+                                <h4 class="text-lg font-medium text-gray-200 mb-4">Sort By</h4>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="sort_by" class="block text-sm font-medium text-gray-300">Category</label>
+                                        <select name="sort_by" id="sort_by" onchange="updateSortDirectionOptions()"
+                                            class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            <option value="">None</option>
+                                            <option value="Name" {{ request('sort_by') == 'Name' ? 'selected' : '' }}>Name</option>
+                                            <option value="Year" {{ request('sort_by') == 'Year' ? 'selected' : '' }}>Year</option>
+                                            <option value="Winery" {{ request('sort_by') == 'Winery' ? 'selected' : '' }}>Winery</option>
+                                            <option value="Grape" {{ request('sort_by') == 'Grape' ? 'selected' : '' }}>Grape</option>
+                                            <option value="Region" {{ request('sort_by') == 'Region' ? 'selected' : '' }}>Region</option>
+                                            <option value="Country" {{ request('sort_by') == 'Country' ? 'selected' : '' }}>Country</option>
+                                            <option value="Price" {{ request('sort_by') == 'Price' ? 'selected' : '' }}>Price</option>
+                                            <option value="Quantity" {{ request('sort_by') == 'Quantity' ? 'selected' : '' }}>Quantity</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="sort_direction" class="block text-sm font-medium text-gray-300">Direction</label>
+                                        <select name="sort_direction" id="sort_direction"
+                                            class="mt-1 block w-full bg-[#3D3D3D] text-white rounded-md border-gray-600 focus:border-gray-500 focus:ring-gray-500">
+                                            <option value="">None</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- Basic Filters -->
                             <div>
                                 <label for="year" class="block text-sm font-medium text-gray-300">Year</label>
@@ -603,6 +632,35 @@
 
                     <div id="filterContent" class="transition-all duration-300 ease-in-out">
                         <form id="mobileFilterForm" action="{{ route('wines.index') }}" method="GET" class="space-y-4">
+                            <!-- Sorting Controls -->
+                            <div class="border-b border-[#8B3A44] pb-4 mb-4">
+                                <h4 class="text-lg font-medium text-gray-200 mb-3">Sort By</h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                        <label for="mobile_sort_by" class="block text-sm font-medium text-gray-300">Category</label>
+                                        <select name="sort_by" id="mobile_sort_by" onchange="updateMobileSortDirectionOptions()"
+                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                            <option value="">None</option>
+                                            <option value="Name" {{ request('sort_by') == 'Name' ? 'selected' : '' }}>Name</option>
+                                            <option value="Year" {{ request('sort_by') == 'Year' ? 'selected' : '' }}>Year</option>
+                                            <option value="Winery" {{ request('sort_by') == 'Winery' ? 'selected' : '' }}>Winery</option>
+                                            <option value="Grape" {{ request('sort_by') == 'Grape' ? 'selected' : '' }}>Grape</option>
+                                            <option value="Region" {{ request('sort_by') == 'Region' ? 'selected' : '' }}>Region</option>
+                                            <option value="Country" {{ request('sort_by') == 'Country' ? 'selected' : '' }}>Country</option>
+                                            <option value="Price" {{ request('sort_by') == 'Price' ? 'selected' : '' }}>Price</option>
+                                            <option value="Quantity" {{ request('sort_by') == 'Quantity' ? 'selected' : '' }}>Quantity</option>
+                                        </select>
+                                    </div>
+                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                        <label for="mobile_sort_direction" class="block text-sm font-medium text-gray-300">Direction</label>
+                                        <select name="sort_direction" id="mobile_sort_direction"
+                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                            <option value="">None</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- Grid Layout for Filters -->
                             <div class="grid grid-cols-2 gap-3">
                                 <!-- Year -->
@@ -1011,6 +1069,33 @@
             initializeAnimations();
             addFilterListeners();
             updateActiveFiltersSummary();
+            
+            // Initialize sort direction options based on current values
+            updateSortDirectionOptions();
+            updateMobileSortDirectionOptions();
+            
+            // Set initial values if they exist from server
+            const currentSortBy = '{{ request("sort_by") }}';
+            const currentSortDirection = '{{ request("sort_direction") }}';
+            
+            if (currentSortBy) {
+                const desktopSortBy = document.getElementById('sort_by');
+                const mobileSortBy = document.getElementById('mobile_sort_by');
+                if (desktopSortBy) desktopSortBy.value = currentSortBy;
+                if (mobileSortBy) mobileSortBy.value = currentSortBy;
+                
+                // Update direction options first
+                updateSortDirectionOptions();
+                updateMobileSortDirectionOptions();
+                
+                // Then set direction value
+                if (currentSortDirection) {
+                    const desktopSortDirection = document.getElementById('sort_direction');
+                    const mobileSortDirection = document.getElementById('mobile_sort_direction');
+                    if (desktopSortDirection) desktopSortDirection.value = currentSortDirection;
+                    if (mobileSortDirection) mobileSortDirection.value = currentSortDirection;
+                }
+            }
         });
 
         // Modify the handleFilter function to reinitialize animations after new content is loaded
@@ -1027,29 +1112,116 @@
             
             wineList.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div></div>';
             
-            // Fetch filtered results
-            fetch(`/wines?${queryString}`, {
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest'
-                }
-            })
-            .then(response => response.text())
-            .then(html => {
-                // Create a temporary div to parse the HTML
-                const tempDiv = document.createElement('div');
-                tempDiv.innerHTML = html;
+            // For client-side filtering and sorting (mobile)
+            const mobileWineItems = Array.from(document.querySelectorAll('#mobileWineList .wine-item'));
+            const filters = {
+                year: document.getElementById('mobile_year')?.value || '',
+                kind: document.getElementById('mobile_kind')?.value || '',
+                type: document.getElementById('mobile_type')?.value || '',
+                winery: document.getElementById('mobile_winery')?.value || '',
+                grape: document.getElementById('mobile_grape')?.value || '',
+                region: document.getElementById('mobile_region')?.value || '',
+                country: document.getElementById('mobile_country')?.value || '',
+                storage: document.getElementById('mobile_storage')?.value || '',
+                price_min: document.getElementById('mobile_price_min')?.value || '',
+                price_max: document.getElementById('mobile_price_max')?.value || '',
+                sort_by: document.getElementById('mobile_sort_by')?.value || '',
+                sort_direction: document.getElementById('mobile_sort_direction')?.value || ''
+            };
+            
+            // If we have server-side data, use it; otherwise use client-side filtering
+            if (queryString.includes('year=') || queryString.includes('kind=') || queryString.includes('type=') || 
+                queryString.includes('winery=') || queryString.includes('grape=') || queryString.includes('region=') || 
+                queryString.includes('country=') || queryString.includes('storage=') || queryString.includes('price_min=') || 
+                queryString.includes('price_max=') || queryString.includes('sort_by=')) {
                 
-                // Extract only the wine list content
-                const wineListContent = tempDiv.querySelector('#mobileWineList');
-                if (wineListContent) {
-                    wineList.innerHTML = wineListContent.innerHTML;
-                    // Reinitialize animations for new content
-                    initializeAnimations();
+                // Fetch filtered results from server
+                fetch(`/wines?${queryString}`, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.text())
+                .then(html => {
+                    // Create a temporary div to parse the HTML
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = html;
+                    
+                    // Extract only the wine list content
+                    const wineListContent = tempDiv.querySelector('#mobileWineList');
+                    if (wineListContent) {
+                        wineList.innerHTML = wineListContent.innerHTML;
+                        // Reinitialize animations for new content
+                        initializeAnimations();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    wineList.innerHTML = '<div class="text-center py-8 text-red-500">Error loading wines</div>';
+                });
+            } else {
+                // Use client-side filtering for empty filters
+                wineList.innerHTML = ''; // Clear loading state
+                handleMobileClientSideFilter();
+            }
+        }
+
+        function handleMobileClientSideFilter() {
+            const mobileWineItems = Array.from(document.querySelectorAll('#mobileWineList .wine-item'));
+            const filters = {
+                sort_by: document.getElementById('mobile_sort_by')?.value || '',
+                sort_direction: document.getElementById('mobile_sort_direction')?.value || ''
+            };
+            
+            // Filter and sort visible wines
+            const visibleWines = mobileWineItems.filter(item => item.style.display !== 'none');
+            
+            // Sort if sorting is enabled
+            if (filters.sort_by && filters.sort_direction && visibleWines.length > 0) {
+                sortMobileWines(visibleWines, filters.sort_by, filters.sort_direction);
+            }
+        }
+
+        function sortMobileWines(wines, sortBy, direction) {
+            const wineContainer = document.getElementById('mobileWineList');
+            if (!wineContainer) return;
+            
+            // Sort the wines array
+            wines.sort((a, b) => {
+                let valueA, valueB;
+                
+                switch(sortBy) {
+                    case 'Name':
+                        valueA = a.querySelector('h2').textContent.toLowerCase();
+                        valueB = b.querySelector('h2').textContent.toLowerCase();
+                        break;
+                    case 'Year':
+                        valueA = parseInt(a.dataset.year) || 0;
+                        valueB = parseInt(b.dataset.year) || 0;
+                        break;
+                    case 'Price':
+                        valueA = parseFloat(a.dataset.price) || 0;
+                        valueB = parseFloat(b.dataset.price) || 0;
+                        break;
+                    case 'Quantity':
+                        valueA = parseInt(a.querySelector(`#quantity-${a.dataset.wineId}`).textContent) || 0;
+                        valueB = parseInt(b.querySelector(`#quantity-${b.dataset.wineId}`).textContent) || 0;
+                        break;
+                    default:
+                        valueA = (a.dataset[sortBy.toLowerCase()] || '').toLowerCase();
+                        valueB = (b.dataset[sortBy.toLowerCase()] || '').toLowerCase();
                 }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                wineList.innerHTML = '<div class="text-center py-8 text-red-500">Error loading wines</div>';
+                
+                if (typeof valueA === 'string' && typeof valueB === 'string') {
+                    return direction === 'asc' ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+                } else {
+                    return direction === 'asc' ? valueA - valueB : valueB - valueA;
+                }
+            });
+            
+            // Reorder DOM elements
+            wines.forEach(wine => {
+                wineContainer.appendChild(wine);
             });
         }
 
@@ -1155,9 +1327,13 @@
                 storage: document.getElementById('storage')?.value || '',
                 price_min: document.getElementById('price_min')?.value || '',
                 price_max: document.getElementById('price_max')?.value || '',
-                search: searchInputDesktop?.value || ''
+                search: searchInputDesktop?.value || '',
+                sort_by: document.getElementById('sort_by')?.value || '',
+                sort_direction: document.getElementById('sort_direction')?.value || ''
             };
             
+            // Filter wines first
+            const visibleWines = [];
             wineItems.forEach(item => {
                 const wineName = item.querySelector('h2').textContent.toLowerCase();
                 const searchTerm = filters.search.toLowerCase();
@@ -1192,7 +1368,7 @@
                 const priceMax = parseFloat(filters.price_max) || Infinity;
                 const matchesPrice = price >= priceMin && price <= priceMax;
                 
-                // Show item if it matches all active filters
+                // Show/hide item based on filters
                 if (matchesSearch && 
                     matchesYear && 
                     matchesKind && 
@@ -1204,9 +1380,58 @@
                     matchesStorage && 
                     matchesPrice) {
                     item.style.display = '';
+                    visibleWines.push(item);
                 } else {
                     item.style.display = 'none';
                 }
+            });
+            
+            // Sort visible wines if sorting is enabled
+            if (filters.sort_by && filters.sort_direction && visibleWines.length > 0) {
+                sortWines(visibleWines, filters.sort_by, filters.sort_direction);
+            }
+        }
+
+        function sortWines(wines, sortBy, direction) {
+            const wineContainer = document.getElementById('wineList');
+            if (!wineContainer) return;
+            
+            // Sort the wines array
+            wines.sort((a, b) => {
+                let valueA, valueB;
+                
+                switch(sortBy) {
+                    case 'Name':
+                        valueA = a.querySelector('h2').textContent.toLowerCase();
+                        valueB = b.querySelector('h2').textContent.toLowerCase();
+                        break;
+                    case 'Year':
+                        valueA = parseInt(a.dataset.year) || 0;
+                        valueB = parseInt(b.dataset.year) || 0;
+                        break;
+                    case 'Price':
+                        valueA = parseFloat(a.dataset.price) || 0;
+                        valueB = parseFloat(b.dataset.price) || 0;
+                        break;
+                    case 'Quantity':
+                        valueA = parseInt(a.querySelector(`#quantity-${a.dataset.wineId}`).textContent) || 0;
+                        valueB = parseInt(b.querySelector(`#quantity-${b.dataset.wineId}`).textContent) || 0;
+                        break;
+                    default:
+                        valueA = (a.dataset[sortBy.toLowerCase()] || '').toLowerCase();
+                        valueB = (b.dataset[sortBy.toLowerCase()] || '').toLowerCase();
+                }
+                
+                if (typeof valueA === 'string' && typeof valueB === 'string') {
+                    return direction === 'asc' ? valueA.localeCompare(valueB) : valueB.localeCompare(valueA);
+                } else {
+                    return direction === 'asc' ? valueA - valueB : valueB - valueA;
+                }
+            });
+            
+            // Reorder DOM elements
+            wines.forEach(wine => {
+                wineContainer.appendChild(wine);
             });
         }
 
@@ -1226,6 +1451,62 @@
             searchInputDesktop.addEventListener('input', handleDesktopFilter);
         }
         addDesktopFilterListeners();
+
+        // Functions to update sort direction options based on category
+        function updateSortDirectionOptions() {
+            const sortBy = document.getElementById('sort_by').value;
+            const sortDirection = document.getElementById('sort_direction');
+            
+            // Clear existing options
+            sortDirection.innerHTML = '<option value="">None</option>';
+            
+            if (sortBy) {
+                const isNumeric = ['Year', 'Price', 'Quantity'].includes(sortBy);
+                
+                if (isNumeric) {
+                    sortDirection.innerHTML += '<option value="desc">Highest to Lowest</option>';
+                    sortDirection.innerHTML += '<option value="asc">Lowest to Highest</option>';
+                } else {
+                    sortDirection.innerHTML += '<option value="asc">A to Z</option>';
+                    sortDirection.innerHTML += '<option value="desc">Z to A</option>';
+                }
+            }
+        }
+
+        function updateMobileSortDirectionOptions() {
+            const sortBy = document.getElementById('mobile_sort_by').value;
+            const sortDirection = document.getElementById('mobile_sort_direction');
+            
+            // Clear existing options
+            sortDirection.innerHTML = '<option value="">None</option>';
+            
+            if (sortBy) {
+                const isNumeric = ['Year', 'Price', 'Quantity'].includes(sortBy);
+                
+                if (isNumeric) {
+                    sortDirection.innerHTML += '<option value="desc">Highest to Lowest</option>';
+                    sortDirection.innerHTML += '<option value="asc">Lowest to Highest</option>';
+                } else {
+                    sortDirection.innerHTML += '<option value="asc">A to Z</option>';
+                    sortDirection.innerHTML += '<option value="desc">Z to A</option>';
+                }
+            }
+        }
+
+        function getSortDisplayText(category, direction) {
+            if (!category || !direction) return '';
+            
+            const isNumeric = ['Year', 'Price', 'Quantity'].includes(category);
+            let directionText = '';
+            
+            if (isNumeric) {
+                directionText = direction === 'asc' ? 'Lowest to Highest' : 'Highest to Lowest';
+            } else {
+                directionText = direction === 'asc' ? 'A to Z' : 'Z to A';
+            }
+            
+            return `${category}: ${directionText}`;
+        }
 
         // Mobile Search functionality
         const searchInputMobile = document.getElementById('searchInput');
@@ -1277,6 +1558,11 @@
                 });
             }
 
+            // Clear search input
+            if (searchInputDesktop) {
+                searchInputDesktop.value = '';
+            }
+
             // Trigger filter update
             handleDesktopFilter();
             handleFilter();
@@ -1299,30 +1585,63 @@
             const form = document.getElementById('mobileFilterForm');
             const activeFilters = [];
 
-            // Get all form inputs
+            // Get sorting values
+            const sortBy = document.getElementById('mobile_sort_by')?.value || '';
+            const sortDirection = document.getElementById('mobile_sort_direction')?.value || '';
+
+            // Get all form inputs except sorting
             const inputs = form.querySelectorAll('input, select');
             inputs.forEach(input => {
-                if (input.value && input.value !== '') {
-                    const label = input.previousElementSibling?.textContent || input.name;
+                if (input.value && input.value !== '' && 
+                    input.name !== 'sort_by' && input.name !== 'sort_direction') {
+                    let label = input.previousElementSibling?.textContent || input.name;
+                    let value = input.value;
+                    
                     activeFilters.push({
                         name: label,
-                        value: input.value,
+                        value: value,
                         input: input
                     });
                 }
             });
 
+            // Add combined sorting filter if both category and direction are selected
+            if (sortBy && sortDirection) {
+                const sortDisplayText = getSortDisplayText(sortBy, sortDirection);
+                activeFilters.push({
+                    name: 'Sort',
+                    value: sortDisplayText,
+                    input: null, // Special handling for combined sort
+                    isSortFilter: true
+                });
+            }
+
             // Update filter tags
-            const filterTags = activeFilters.map(filter => `
-                <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
-                    <span>${filter.name}: ${filter.value}</span>
-                    <button onclick="removeFilter('${filter.input.id}')" class="text-gray-400 hover:text-white">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            `).join('');
+            const filterTags = activeFilters.map(filter => {
+                if (filter.isSortFilter) {
+                    return `
+                        <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
+                            <span>${filter.value}</span>
+                            <button onclick="clearSortFilter()" class="text-gray-400 hover:text-white">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex items-center space-x-2 px-3 py-1 bg-[#3D3D3D] text-white rounded-full text-sm">
+                            <span>${filter.name}: ${filter.value}</span>
+                            <button onclick="removeFilter('${filter.input.id}')" class="text-gray-400 hover:text-white">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                }
+            }).join('');
 
             desktopList.innerHTML = filterTags;
             mobileList.innerHTML = filterTags;
@@ -1335,6 +1654,28 @@
                 clearFiltersButton.classList.add('hidden');
                 mobileClearFiltersButton.classList.add('hidden');
             }
+        }
+
+        function clearSortFilter() {
+            // Clear both desktop and mobile sort filters
+            const desktopSortBy = document.getElementById('sort_by');
+            const desktopSortDirection = document.getElementById('sort_direction');
+            const mobileSortBy = document.getElementById('mobile_sort_by');
+            const mobileSortDirection = document.getElementById('mobile_sort_direction');
+            
+            if (desktopSortBy) desktopSortBy.value = '';
+            if (desktopSortDirection) desktopSortDirection.value = '';
+            if (mobileSortBy) mobileSortBy.value = '';
+            if (mobileSortDirection) mobileSortDirection.value = '';
+            
+            // Update direction options
+            updateSortDirectionOptions();
+            updateMobileSortDirectionOptions();
+            
+            // Trigger filter update
+            handleDesktopFilter();
+            handleFilter();
+            updateActiveFiltersSummary();
         }
 
         function removeFilter(inputId) {
