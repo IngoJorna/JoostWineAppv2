@@ -6,7 +6,7 @@
                 <!-- Search Bar -->
                 <div class="flex-1">
                     <input type="text" id="searchInputDesktop" placeholder="Search wines..." 
-                        class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#722F37]">
+                        class="w-full bg-[#3D3D3D] text-white rounded-lg px-4 py-2 border border-gray-600 focus:outline-none focus:ring-[#722F37] focus:border-[#722F37]">
                 </div>
                 
                 <!-- Action Buttons -->
@@ -2326,7 +2326,7 @@
             presetsList.innerHTML = presetFilters.map(preset => `
                 <div onclick="applyPresetFilter(${preset.id})" class="preset-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-pointer relative border border-gray-700 hover:border-[#722F37]">
                     <!-- Delete X button -->
-                    <button onclick="event.stopPropagation(); deletePresetFilter(${preset.id})" 
+                    <button onclick="event.stopPropagation(); showDeletePresetModal(${preset.id})" 
                         class="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors duration-200 z-10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -2579,16 +2579,33 @@
             }
         }
 
-        async function deletePresetFilter(presetId) {
+        // Variables for delete preset confirmation
+        let pendingDeletePresetId = null;
+        let pendingDeletePresetName = null;
+
+        function showDeletePresetModal(presetId) {
             const preset = presetFilters.find(p => p.id === presetId);
             if (!preset) return;
             
-            if (!confirm(`Are you sure you want to delete the preset "${preset.name}"?`)) {
-                return;
-            }
+            pendingDeletePresetId = presetId;
+            pendingDeletePresetName = preset.name;
+            
+            // Update modal content with preset name
+            document.getElementById('deletePresetName').textContent = preset.name;
+            document.getElementById('deletePresetModal').classList.remove('hidden');
+        }
+
+        function hideDeletePresetModal() {
+            document.getElementById('deletePresetModal').classList.add('hidden');
+            pendingDeletePresetId = null;
+            pendingDeletePresetName = null;
+        }
+
+        async function confirmDeletePreset() {
+            if (pendingDeletePresetId === null) return;
             
             try {
-                const response = await fetch(`/preset-filters/${presetId}`, {
+                const response = await fetch(`/preset-filters/${pendingDeletePresetId}`, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
@@ -2605,6 +2622,12 @@
                 console.error('Error deleting preset filter:', error);
                 showNotification('Failed to delete preset filter. Please try again.', 'error');
             }
+            
+            hideDeletePresetModal();
+        }
+
+        async function deletePresetFilter(presetId) {
+            showDeletePresetModal(presetId);
         }
 
         function showNotification(message, type = 'info') {
@@ -2653,6 +2676,15 @@
             } catch (error) {
                 console.error('Error loading default preset:', error);
             }
+        }
+
+        // Coming Soon popup for Settings
+        function showComingSoonPopup() {
+            document.getElementById('comingSoonModal').classList.remove('hidden');
+        }
+
+        function hideComingSoonPopup() {
+            document.getElementById('comingSoonModal').classList.add('hidden');
         }
     </script>
     @endpush
@@ -2739,22 +2771,68 @@
 
     <!-- Zero Quantity Warning Modal -->
     <div id="zeroQuantityModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
-        <div class="bg-[#2D2D2D] rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 flex flex-col items-center border border-red-700 relative animate-fade-in"
+        <div class="bg-[#2D2D2D] rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 flex flex-col items-center border border-[#722F37] relative animate-fade-in"
              style="box-shadow: 0 10px 40px 0 rgba(0,0,0,0.5);">
             <div class="flex flex-col items-center w-full">
-                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-red-700/20 mb-4">
-                    <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-[#722F37]/20 mb-4">
+                    <svg class="w-10 h-10 text-[#722F37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9z" />
                     </svg>
                 </div>
                 <h3 class="text-2xl font-bold text-white mb-2 text-center">Delete Wine?</h3>
-                <p class="text-gray-300 mb-6 text-center text-base sm:text-lg">Setting the quantity to <span class="font-semibold text-red-400">0</span> will <span class="font-semibold text-red-400">delete</span> this wine from your collection.<br>Are you sure you want to continue?</p>
+                <p class="text-gray-300 mb-6 text-center text-base sm:text-lg">Setting the quantity to <span class="font-semibold text-[#722F37]">0</span> will <span class="font-semibold text-[#722F37]">delete</span> this wine from your collection.<br>Are you sure you want to continue?</p>
             </div>
             <div class="flex flex-col sm:flex-row justify-end gap-3 w-full mt-2">
                 <button onclick="hideZeroQuantityModal()" class="px-5 py-2 bg-[#3D3D3D] text-white rounded-lg hover:bg-[#4D4D4D] transition-colors duration-200 w-full sm:w-auto">
                     Cancel
                 </button>
-                <button onclick="confirmZeroQuantity()" class="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200 w-full sm:w-auto">
+                <button onclick="confirmZeroQuantity()" class="px-5 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 w-full sm:w-auto">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coming Soon Modal -->
+    <div id="comingSoonModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
+        <div class="bg-[#2D2D2D] rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 flex flex-col items-center border border-[#722F37] relative animate-fade-in"
+             style="box-shadow: 0 10px 40px 0 rgba(0,0,0,0.5);">
+            <div class="flex flex-col items-center w-full">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-[#722F37]/20 mb-4">
+                    <svg class="w-10 h-10 text-[#722F37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2 text-center">Coming Soon!</h3>
+                <p class="text-gray-300 mb-6 text-center text-base sm:text-lg">Settings functionality is currently under development and will be available in a future update.</p>
+            </div>
+            <div class="flex justify-center w-full">
+                <button onclick="hideComingSoonPopup()" class="px-6 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200">
+                    Got it
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Preset Filter Modal -->
+    <div id="deletePresetModal" class="fixed inset-0 flex items-center justify-center z-50 bg-black bg-opacity-60 transition-opacity duration-200 hidden">
+        <div class="bg-[#2D2D2D] rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 flex flex-col items-center border border-[#722F37] relative animate-fade-in"
+             style="box-shadow: 0 10px 40px 0 rgba(0,0,0,0.5);">
+            <div class="flex flex-col items-center w-full">
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-[#722F37]/20 mb-4">
+                    <svg class="w-10 h-10 text-[#722F37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2 text-center">Delete Preset Filter?</h3>
+                <p class="text-gray-300 mb-6 text-center text-base sm:text-lg">Are you sure you want to delete the preset filter <span class="font-semibold text-[#722F37]" id="deletePresetName"></span>?<br>This action cannot be undone.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-end gap-3 w-full mt-2">
+                <button onclick="hideDeletePresetModal()" class="px-5 py-2 bg-[#3D3D3D] text-white rounded-lg hover:bg-[#4D4D4D] transition-colors duration-200 w-full sm:w-auto">
+                    Cancel
+                </button>
+                <button onclick="confirmDeletePreset()" class="px-5 py-2 bg-[#722F37] text-white rounded-lg hover:bg-[#8B3A44] transition-colors duration-200 w-full sm:w-auto">
                     Yes, Delete
                 </button>
             </div>
