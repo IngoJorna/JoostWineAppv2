@@ -377,18 +377,7 @@
 
             <!-- Mobile Layout -->
             <div class="sm:hidden">
-                <!-- Swipe Hint -->
-                <div class="flex items-center justify-center mb-3 py-2 px-4 bg-[#3D3D3D]/30 rounded-lg border border-gray-600/30" id="swipeHint">
-                    <svg class="w-4 h-4 text-blue-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
-                    </svg>
-                    <span class="text-gray-400 text-sm">Swipe left on wines to archive</span>
-                    <button onclick="hideSwipeHint()" class="ml-2 text-gray-500 hover:text-gray-300">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
+
 
                 <!-- Active Filters Tags -->
                 <div class="flex items-center gap-2 mb-4">
@@ -622,6 +611,7 @@
             <!-- Filter Panel - Mobile Only -->
             <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-400 ease-out z-50 sm:hidden origin-bottom-left">
                 <div id="filterPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none backdrop-blur-sm border border-[#8B3A44]/30">
+
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center space-x-2">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -903,7 +893,7 @@
             <div class="fixed bottom-6 left-6 right-6 flex justify-between items-center z-40 md:hidden">
                 <!-- Filter/Edit Button -->
                 <button id="filterButton" onclick="openFilterModal()" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden">
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden">
                     <svg id="filterIcon" class="w-6 h-6 transition-all duration-300 ease-in-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                     </svg>
@@ -915,7 +905,7 @@
 
                 <!-- Add Wine Button -->
                 <button id="addWineButton" onclick="openCreateModal()" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden"
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden"
                     style="animation-delay: 0.2s;">
                     <svg class="w-6 h-6 transition-all duration-300 ease-in-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -1087,12 +1077,10 @@
             /* Enhanced floating action buttons */
             .fixed button {
                 transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                box-shadow: 0 4px 20px rgba(114, 47, 55, 0.3);
             }
             
             .fixed button:active {
                 transform: scale(0.95);
-                box-shadow: 0 2px 10px rgba(114, 47, 55, 0.5);
             }
             
             /* Modal panel animations */
@@ -1525,37 +1513,7 @@
             }
         }
 
-        /* Swipe hint styles */
-        #swipeHint {
-            transition: all 0.3s ease-out;
-            animation: swipeHintPulse 3s ease-in-out infinite;
-        }
 
-        @keyframes swipeHintPulse {
-            0%, 100% { 
-                background: rgba(61, 61, 61, 0.3);
-                border-color: rgba(107, 114, 128, 0.3);
-            }
-            50% { 
-                background: rgba(61, 61, 61, 0.5);
-                border-color: rgba(107, 114, 128, 0.5);
-            }
-        }
-
-        #swipeHint svg {
-            animation: swipeHintArrow 2s ease-in-out infinite;
-        }
-
-        @keyframes swipeHintArrow {
-            0%, 100% { 
-                transform: translateX(0);
-                color: #60a5fa;
-            }
-            50% { 
-                transform: translateX(-3px);
-                color: #3b82f6;
-            }
-        }
     </style>
     <script>
         // Swipe to Archive functionality
@@ -2065,9 +2023,6 @@
             
             // Initialize swipe to archive functionality
             initializeSwipeToArchive();
-            
-            // Check swipe hint visibility
-            checkSwipeHintVisibility();
             
             // Initialize sort direction options based on current values
             updateSortDirectionOptions();
@@ -2835,10 +2790,17 @@
         // Add these new functions for panel dragging
         let isDragging = false;
         let startY;
+        let startX;
         let startTranslateY;
         let currentTranslateY = 0;
         const filterPanel = document.getElementById('filterPanel');
         const filterModal = document.getElementById('filterModal');
+        
+        // Create Panel Touch Variables
+        let isCreateDragging = false;
+        let createStartY;
+        let createStartX;
+        const createPanel = document.getElementById('createPanel');
 
         // Define snap positions
         const SNAP_POSITIONS = {
@@ -2858,8 +2820,13 @@
             
             isDragging = true;
             startY = e.touches[0].clientY;
+            startX = e.touches[0].clientX;
             startTranslateY = currentTranslateY;
-            filterPanel.style.transition = 'none';
+            
+            // Only disable panel movement transition when expanded (allow dragging)
+            if (!isCollapsed) {
+                filterPanel.style.transition = 'none';
+            }
         }
 
         function handleTouchMove(e) {
@@ -2868,16 +2835,45 @@
 
             const currentY = e.touches[0].clientY;
             const diff = currentY - startY;
-            currentTranslateY = Math.min(Math.max(startTranslateY + diff, -window.innerHeight * 0.8), SNAP_POSITIONS.BOTTOM);
             
-            filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+            // Only allow visual movement when expanded
+            if (!isCollapsed) {
+                currentTranslateY = Math.min(Math.max(startTranslateY + diff, -window.innerHeight * 0.8), SNAP_POSITIONS.BOTTOM);
+                filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
+            }
         }
 
-        function handleTouchEnd() {
+        function handleTouchEnd(e) {
+            if (!isDragging) return;
             isDragging = false;
             filterPanel.style.transition = 'transform 0.3s ease-out';
             
-            // Always snap to bottom
+            // Calculate swipe velocity and direction
+            const currentY = e.changedTouches ? e.changedTouches[0].clientY : startY;
+            const currentX = e.changedTouches ? e.changedTouches[0].clientX : startX;
+            const swipeDistanceY = currentY - startY;
+            const swipeDistanceX = currentX - startX;
+            const swipeThreshold = 50; // Minimum distance for a swipe
+            
+            // Check for horizontal left swipe first (priority to close)
+            if (Math.abs(swipeDistanceX) > swipeThreshold && swipeDistanceX < 0) {
+                // Swiped left - close filter panel
+                closeFilterModal();
+                return;
+            }
+            
+            // Detect vertical swipe gestures and trigger collapse/expand
+            if (Math.abs(swipeDistanceY) > swipeThreshold) {
+                if (swipeDistanceY > 0 && !isCollapsed) {
+                    // Swiped down - collapse when expanded
+                    toggleFilterCollapse();
+                } else if (swipeDistanceY < 0 && isCollapsed) {
+                    // Swiped up - expand when collapsed
+                    toggleFilterCollapse();
+                }
+            }
+            
+            // Always snap to bottom position
             currentTranslateY = SNAP_POSITIONS.BOTTOM;
             filterPanel.style.transform = `translateY(${currentTranslateY}px)`;
         }
@@ -3080,6 +3076,47 @@
             });
         }
 
+        // Create Panel Touch Handlers
+        function initCreateDrag() {
+            if (!createPanel) return;
+
+            createPanel.addEventListener('touchstart', handleCreateTouchStart, { passive: false });
+            createPanel.addEventListener('touchmove', handleCreateTouchMove, { passive: false });
+            createPanel.addEventListener('touchend', handleCreateTouchEnd);
+        }
+
+        function handleCreateTouchStart(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+            
+            isCreateDragging = true;
+            createStartY = e.touches[0].clientY;
+            createStartX = e.touches[0].clientX;
+        }
+
+        function handleCreateTouchMove(e) {
+            if (!isCreateDragging) return;
+            // Don't prevent default to allow normal scrolling within the panel
+        }
+
+        function handleCreateTouchEnd(e) {
+            if (!isCreateDragging) return;
+            isCreateDragging = false;
+            
+            // Calculate swipe velocity and direction
+            const currentY = e.changedTouches ? e.changedTouches[0].clientY : createStartY;
+            const currentX = e.changedTouches ? e.changedTouches[0].clientX : createStartX;
+            const swipeDistanceY = currentY - createStartY;
+            const swipeDistanceX = currentX - createStartX;
+            const swipeThreshold = 50; // Minimum distance for a swipe
+            
+            // Check for horizontal right swipe to close
+            if (Math.abs(swipeDistanceX) > swipeThreshold && swipeDistanceX > 0) {
+                // Swiped right - close create panel
+                closeCreateModal();
+                return;
+            }
+        }
+
         // Create Panel Functions
         function openCreateModal() {
             const modal = document.getElementById('createModal');
@@ -3128,6 +3165,9 @@
                     input.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
                 }, 50 + (index * 30)); // Staggered animation
             });
+
+            // Initialize create panel drag functionality
+            initCreateDrag();
 
             // Add click outside listener
             document.addEventListener('click', handleCreateClickOutside);
@@ -3799,29 +3839,7 @@
             document.getElementById('comingSoonModal').classList.add('hidden');
         }
 
-        // Swipe hint functions
-        function hideSwipeHint() {
-            const swipeHint = document.getElementById('swipeHint');
-            if (swipeHint) {
-                swipeHint.style.transform = 'translateX(-100%)';
-                swipeHint.style.opacity = '0';
-                setTimeout(() => {
-                    swipeHint.style.display = 'none';
-                }, 300);
-                
-                // Remember user preference
-                localStorage.setItem('swipeHintHidden', 'true');
-            }
-        }
 
-        function checkSwipeHintVisibility() {
-            const swipeHint = document.getElementById('swipeHint');
-            const isHidden = localStorage.getItem('swipeHintHidden') === 'true';
-            
-            if (swipeHint && isHidden) {
-                swipeHint.style.display = 'none';
-            }
-        }
     </script>
     @endpush
 
