@@ -157,7 +157,7 @@
 
                     <div class="space-y-6" id="wineList">
                         @foreach($wines as $wine)
-                            <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+                            <div class="wine-item bg-transparent rounded-lg transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
                                 data-wine-id="{{ $wine->WineId }}"
                                 data-year="{{ $wine->Year }}"
                                 data-kind="{{ $wine->Kind }}"
@@ -377,6 +377,19 @@
 
             <!-- Mobile Layout -->
             <div class="sm:hidden">
+                <!-- Swipe Hint -->
+                <div class="flex items-center justify-center mb-3 py-2 px-4 bg-[#3D3D3D]/30 rounded-lg border border-gray-600/30" id="swipeHint">
+                    <svg class="w-4 h-4 text-blue-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
+                    </svg>
+                    <span class="text-gray-400 text-sm">Swipe left on wines to archive</span>
+                    <button onclick="hideSwipeHint()" class="ml-2 text-gray-500 hover:text-gray-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
                 <!-- Active Filters Tags -->
                 <div class="flex items-center gap-2 mb-4">
                     <div id="mobileActiveFiltersList" class="flex flex-wrap gap-2">
@@ -388,7 +401,7 @@
 
                 <div class="space-y-6" id="mobileWineList">
                     @foreach($wines as $wine)
-                        <div class="wine-item bg-[#2D2D2D] rounded-lg shadow-lg p-6 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl opacity-0 translate-y-4 animate-fade-in-up"
+                        <div class="wine-item bg-transparent rounded-lg transform transition-all duration-300 hover:scale-[1.02] hover:shadow-xl opacity-0 translate-y-4 animate-fade-in-up"
                             data-wine-id="{{ $wine->WineId }}"
                             data-year="{{ $wine->Year }}"
                             data-kind="{{ $wine->Kind }}"
@@ -607,8 +620,8 @@
             </div>
 
             <!-- Filter Panel - Mobile Only -->
-            <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-left">
-                <div id="filterPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none">
+            <div id="filterModal" class="fixed bottom-6 left-6 transform scale-0 opacity-0 transition-all duration-400 ease-out z-50 sm:hidden origin-bottom-left">
+                <div id="filterPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none backdrop-blur-sm border border-[#8B3A44]/30">
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center space-x-2">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -636,10 +649,10 @@
                             <div class="border-b border-[#8B3A44] pb-4 mb-4">
                                 <h4 class="text-lg font-medium text-gray-200 mb-3">Sort By</h4>
                                 <div class="grid grid-cols-2 gap-3">
-                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-200">
+                                    <div class="filter-input opacity-0 translate-y-4 transition-all duration-300 ease-out">
                                         <label for="mobile_sort_by" class="block text-sm font-medium text-gray-300">Category</label>
                                         <select name="sort_by" id="mobile_sort_by" onchange="updateMobileSortDirectionOptions()"
-                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37]">
+                                            class="mt-1 block w-full bg-[#8B3A44] text-white rounded-md border-[#722F37] focus:border-[#722F37] focus:ring-[#722F37] transition-all duration-200 ease-in-out focus:scale-105"
                                             <option value="">None</option>
                                             <option value="Name" {{ request('sort_by') == 'Name' ? 'selected' : '' }}>Name</option>
                                             <option value="Year" {{ request('sort_by') == 'Year' ? 'selected' : '' }}>Year</option>
@@ -754,8 +767,8 @@
             </div>
 
             <!-- Create Panel - Mobile Only -->
-            <div id="createModal" class="fixed bottom-6 right-6 transform scale-0 opacity-0 transition-all duration-300 ease-out z-50 sm:hidden origin-bottom-right">
-                <div id="createPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none">
+            <div id="createModal" class="fixed bottom-6 right-6 transform scale-0 opacity-0 transition-all duration-400 ease-out z-50 sm:hidden origin-bottom-right">
+                <div id="createPanel" class="bg-[#722F37] p-4 w-[calc(100vw-3rem)] rounded-2xl shadow-2xl touch-none backdrop-blur-sm border border-[#8B3A44]/30">
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center space-x-2">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -890,21 +903,24 @@
             <div class="fixed bottom-6 left-6 right-6 flex justify-between items-center z-40 md:hidden">
                 <!-- Filter/Edit Button -->
                 <button id="filterButton" onclick="openFilterModal()" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
-                    <svg id="filterIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden">
+                    <svg id="filterIcon" class="w-6 h-6 transition-all duration-300 ease-in-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                     </svg>
-                    <svg id="editIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg id="editIcon" class="w-6 h-6 hidden transition-all duration-300 ease-in-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                     </svg>
+                    <div class="absolute inset-0 rounded-full bg-white opacity-0 transition-opacity duration-300"></div>
                 </button>
 
                 <!-- Add Wine Button -->
                 <button id="addWineButton" onclick="openCreateModal()" 
-                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    class="w-14 h-14 bg-[#722F37] text-white rounded-full shadow-lg hover:bg-[#8B3A44] transition-all duration-300 ease-out flex items-center justify-center animate-bounce-in relative overflow-hidden"
+                    style="animation-delay: 0.2s;">
+                    <svg class="w-6 h-6 transition-all duration-300 ease-in-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
+                    <div class="absolute inset-0 rounded-full bg-white opacity-0 transition-opacity duration-300"></div>
                 </button>
             </div>
         </div>
@@ -917,6 +933,279 @@
 
     @push('scripts')
     <style>
+        /* Mobile Interactive Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .animate-fade-in-scale {
+            animation: fadeInScale 0.5s ease-out forwards;
+        }
+        
+        .animate-slide-in-left {
+            animation: slideInLeft 0.4s ease-out forwards;
+        }
+        
+        .animate-slide-in-right {
+            animation: slideInRight 0.4s ease-out forwards;
+        }
+        
+        .animate-bounce-in {
+            animation: bounceIn 0.6s ease-out forwards;
+        }
+        
+        .animate-pulse-gentle {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        /* Mobile-specific touch feedback and interactions */
+        @media (max-width: 768px) {
+            /* Enhanced wine item interactions */
+            .wine-item {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                transform-origin: center;
+            }
+            
+            .wine-item:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease-in-out;
+            }
+            
+            /* Quantity button animations */
+            .wine-item button {
+                transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .wine-item button:active {
+                transform: scale(0.9);
+                background-color: rgba(114, 47, 55, 0.8);
+            }
+            
+            /* Ripple effect for buttons */
+            .wine-item button::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.3s, height 0.3s;
+            }
+            
+            .wine-item button:active::before {
+                width: 100px;
+                height: 100px;
+            }
+            
+            /* Enhanced floating action buttons */
+            .fixed button {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 4px 20px rgba(114, 47, 55, 0.3);
+            }
+            
+            .fixed button:active {
+                transform: scale(0.95);
+                box-shadow: 0 2px 10px rgba(114, 47, 55, 0.5);
+            }
+            
+            /* Modal panel animations */
+            #filterModal, #createModal {
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            #filterPanel, #createPanel {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                transform-origin: bottom;
+            }
+            
+            /* Input field focus animations */
+            input:focus, select:focus, textarea:focus {
+                transform: scale(1.02);
+                transition: all 0.2s ease-in-out;
+                box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.2);
+            }
+            
+            /* Wine details expansion animation */
+            .wine-details {
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            .wine-details.expanding {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            /* Badge animations */
+            .inline-flex {
+                transition: all 0.2s ease-in-out;
+            }
+            
+            .wine-item:hover .inline-flex {
+                transform: scale(1.05);
+            }
+            
+            /* Arrow rotation animation */
+            .wine-item svg {
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            /* Filter tag animations */
+            .flex.flex-wrap.gap-2 > div {
+                transition: all 0.2s ease-in-out;
+                transform: scale(1);
+            }
+            
+            .flex.flex-wrap.gap-2 > div:active {
+                transform: scale(0.95);
+            }
+            
+            /* Staggered animation delays for wine items */
+            .wine-item:nth-child(1) { animation-delay: 0.1s; }
+            .wine-item:nth-child(2) { animation-delay: 0.2s; }
+            .wine-item:nth-child(3) { animation-delay: 0.3s; }
+            .wine-item:nth-child(4) { animation-delay: 0.4s; }
+            .wine-item:nth-child(5) { animation-delay: 0.5s; }
+            .wine-item:nth-child(6) { animation-delay: 0.6s; }
+            .wine-item:nth-child(7) { animation-delay: 0.7s; }
+            .wine-item:nth-child(8) { animation-delay: 0.8s; }
+            .wine-item:nth-child(9) { animation-delay: 0.9s; }
+            .wine-item:nth-child(10) { animation-delay: 1.0s; }
+            
+            /* Loading state animations */
+            .loading-shimmer {
+                background: linear-gradient(90deg, 
+                    rgba(45, 45, 45, 0.5) 25%, 
+                    rgba(61, 61, 61, 0.5) 50%, 
+                    rgba(45, 45, 45, 0.5) 75%);
+                background-size: 200% 100%;
+                animation: shimmer 1.5s infinite;
+            }
+            
+            @keyframes shimmer {
+                0% { background-position: -200% 0; }
+                100% { background-position: 200% 0; }
+            }
+            
+            /* Smooth scrolling with momentum */
+            * {
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* Enhanced modal backdrop */
+            .fixed.inset-0 {
+                backdrop-filter: blur(4px);
+                transition: backdrop-filter 0.3s ease-in-out;
+            }
+        }
+        
+        /* Touch-specific optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .hover\:scale-\[1\.02\]:hover {
+                transform: scale(1.01);
+            }
+            
+            .hover\:shadow-xl:hover {
+                box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            
+            /* Reduce hover effects on touch devices */
+            .wine-item:hover {
+                transform: none;
+            }
+            
+            /* But keep active states for touch feedback */
+            .wine-item:active {
+                transform: scale(0.98);
+            }
+        }
+        
         /* OnePlus 13 Specific Optimizations */
         @media screen and (max-width: 430px) and (min-height: 900px) and (max-height: 1000px) {
             /* OnePlus 13 Portrait Mode - 6.82" display with 19.8:9 aspect ratio */
@@ -1116,7 +1405,7 @@
             }
         }
         
-        /* OnePlus 13 safe area optimizations for notch/camera cutout */
+                    /* OnePlus 13 safe area optimizations for notch/camera cutout */
         @supports (padding: max(0px)) {
             @media screen and (max-width: 430px) {
                 .fixed.bottom-6 {
@@ -1138,16 +1427,480 @@
                 }
             }
         }
+
+        /* Swipe to Archive Styles */
+        .swipe-wrapper {
+            border-radius: 0.5rem;
+            position: relative;
+            background: transparent;
+        }
+        
+        .wine-content {
+            border-radius: 0.5rem;
+            will-change: transform;
+            transform-origin: left center;
+            width: 100%;
+        }
+        
+        .archive-action {
+            border-radius: 0.5rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            user-select: none;
+            pointer-events: none;
+            transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+        
+        .archive-action.ready-to-archive {
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+        }
+        
+        .archive-action svg {
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+        
+        /* Prevent text selection during swipe */
+        .wine-item[data-swipe-initialized] {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        
+        /* Smooth performance optimizations */
+        .wine-content,
+        .archive-action {
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        /* Archive action gradient effect */
+        .archive-action::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.1) 0%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                transparent 100%);
+            pointer-events: none;
+        }
+        
+        /* Mobile-specific swipe optimizations */
+        @media (max-width: 768px) {
+            .swipe-wrapper {
+                -webkit-overflow-scrolling: touch;
+                scroll-behavior: smooth;
+                overflow: hidden;
+            }
+            
+            .wine-content {
+                touch-action: pan-y pinch-zoom;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* Enhanced visual feedback on mobile */
+            .archive-action {
+                background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            }
+            
+            .archive-action.ready-to-archive {
+                background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            }
+        }
+        
+        /* Desktop mouse interaction styles */
+        @media (min-width: 769px) {
+            .wine-content:hover {
+                cursor: grab;
+            }
+            
+            .wine-content:active {
+                cursor: grabbing;
+            }
+        }
+
+        /* Swipe hint styles */
+        #swipeHint {
+            transition: all 0.3s ease-out;
+            animation: swipeHintPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes swipeHintPulse {
+            0%, 100% { 
+                background: rgba(61, 61, 61, 0.3);
+                border-color: rgba(107, 114, 128, 0.3);
+            }
+            50% { 
+                background: rgba(61, 61, 61, 0.5);
+                border-color: rgba(107, 114, 128, 0.5);
+            }
+        }
+
+        #swipeHint svg {
+            animation: swipeHintArrow 2s ease-in-out infinite;
+        }
+
+        @keyframes swipeHintArrow {
+            0%, 100% { 
+                transform: translateX(0);
+                color: #60a5fa;
+            }
+            50% { 
+                transform: translateX(-3px);
+                color: #3b82f6;
+            }
+        }
     </style>
     <script>
+        // Swipe to Archive functionality
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchCurrentX = 0;
+        let currentSwipeItem = null;
+        let isSwipeActive = false;
+        let swipeThreshold = 120; // pixels to trigger archive
+        let maxSwipeDistance = 200; // maximum swipe distance
+
+        function initializeSwipeToArchive() {
+            const wineItems = document.querySelectorAll('.wine-item');
+            wineItems.forEach(item => {
+                // Skip if already initialized or already archived
+                if (item.hasAttribute('data-swipe-initialized') || item.dataset.storage === 'Archive') return;
+                item.setAttribute('data-swipe-initialized', 'true');
+                
+                // Create swipe container wrapper that holds both the wine content and archive action
+                const swipeWrapper = document.createElement('div');
+                swipeWrapper.className = 'swipe-wrapper relative overflow-hidden rounded-lg';
+                
+                // Create archive action background (full size, positioned behind)
+                const archiveAction = document.createElement('div');
+                archiveAction.className = 'archive-action absolute inset-0 bg-blue-600 flex items-center justify-end text-white font-medium rounded-lg';
+                archiveAction.innerHTML = `
+                    <div class="flex items-center space-x-2 px-6 mr-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8l6 6V8l6-6M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/>
+                        </svg>
+                        <span class="archive-text font-semibold">Archive</span>
+                    </div>
+                `;
+                
+                // Wrap the wine item content (this will slide over the archive action)
+                const wineContent = item.innerHTML;
+                item.innerHTML = '';
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'wine-content bg-[#2D2D2D] relative z-10 transition-transform duration-300 ease-out rounded-lg shadow-lg p-6';
+                contentDiv.innerHTML = wineContent;
+                
+                swipeWrapper.appendChild(archiveAction);
+                swipeWrapper.appendChild(contentDiv);
+                item.appendChild(swipeWrapper);
+                
+                // Add touch event listeners
+                contentDiv.addEventListener('touchstart', handleSwipeStart, { passive: false });
+                contentDiv.addEventListener('touchmove', handleSwipeMove, { passive: false });
+                contentDiv.addEventListener('touchend', handleSwipeEnd, { passive: false });
+                
+                // Add mouse event listeners for desktop testing
+                contentDiv.addEventListener('mousedown', handleSwipeStart);
+                contentDiv.addEventListener('mousemove', handleSwipeMove);
+                contentDiv.addEventListener('mouseup', handleSwipeEnd);
+                contentDiv.addEventListener('mouseleave', handleSwipeEnd);
+            });
+        }
+
+        function handleSwipeStart(e) {
+            // Don't interfere with detail toggling
+            if (e.target.closest('.wine-details') || e.target.closest('button') || e.target.closest('input') || e.target.closest('select')) {
+                return;
+            }
+            
+            touchStartX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            touchStartY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+            currentSwipeItem = e.currentTarget;
+            isSwipeActive = false;
+            
+            // Add active class for better visual feedback
+            currentSwipeItem.style.transition = 'none';
+        }
+
+        function handleSwipeMove(e) {
+            if (!currentSwipeItem) return;
+            
+            touchCurrentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const touchCurrentY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+            
+            const deltaX = touchStartX - touchCurrentX;
+            const deltaY = Math.abs(touchStartY - touchCurrentY);
+            
+            // Only activate swipe if horizontal movement is greater than vertical
+            if (Math.abs(deltaX) > 10 && Math.abs(deltaX) > deltaY) {
+                isSwipeActive = true;
+                e.preventDefault();
+                
+                // Only allow left swipe (positive deltaX)
+                if (deltaX > 0) {
+                    const swipeDistance = Math.min(deltaX, maxSwipeDistance);
+                    const swipeWrapper = currentSwipeItem.closest('.wine-item').querySelector('.swipe-wrapper');
+                    const archiveAction = swipeWrapper.querySelector('.archive-action');
+                    
+                    // Move the entire wine content to the left, revealing the archive action behind it
+                    currentSwipeItem.style.transform = `translateX(-${swipeDistance}px)`;
+                    
+                    // Change color when threshold is reached
+                    if (swipeDistance >= swipeThreshold) {
+                        archiveAction.style.backgroundColor = '#059669'; // green-600
+                        archiveAction.classList.add('ready-to-archive');
+                        
+                        // Add haptic feedback
+                        if (navigator.vibrate && window.innerWidth < 768) {
+                            navigator.vibrate(50);
+                        }
+                    } else {
+                        archiveAction.style.backgroundColor = '#2563eb'; // blue-600
+                        archiveAction.classList.remove('ready-to-archive');
+                    }
+                } else {
+                    // Reset if swiping right
+                    resetSwipePosition();
+                }
+            }
+        }
+
+        function handleSwipeEnd(e) {
+            if (!currentSwipeItem || !isSwipeActive) {
+                resetSwipePosition();
+                return;
+            }
+            
+            const deltaX = touchStartX - touchCurrentX;
+            
+            // Check if swipe threshold was reached
+            if (deltaX >= swipeThreshold) {
+                // Trigger archive action
+                const wineItem = currentSwipeItem.closest('.wine-item');
+                const wineId = wineItem.dataset.wineId;
+                archiveWine(wineId, wineItem);
+            } else {
+                // Reset position with animation
+                resetSwipePosition(true);
+            }
+            
+            currentSwipeItem = null;
+            isSwipeActive = false;
+        }
+
+        function resetSwipePosition(animate = false) {
+            if (!currentSwipeItem) return;
+            
+            if (animate) {
+                currentSwipeItem.style.transition = 'transform 0.2s ease-out';
+            }
+            
+            currentSwipeItem.style.transform = 'translateX(0)';
+            
+            const swipeWrapper = currentSwipeItem.closest('.wine-item')?.querySelector('.swipe-wrapper');
+            if (swipeWrapper) {
+                const archiveAction = swipeWrapper.querySelector('.archive-action');
+                
+                if (archiveAction) {
+                    archiveAction.style.backgroundColor = '#2563eb';
+                    archiveAction.classList.remove('ready-to-archive');
+                }
+            }
+            
+            // Remove transition after animation completes - faster timing
+            if (animate) {
+                setTimeout(() => {
+                    if (currentSwipeItem) {
+                        currentSwipeItem.style.transition = 'none';
+                    }
+                }, 200);
+            }
+        }
+
+        async function archiveWine(wineId, wineItem) {
+            try {
+                // Show loading state
+                const swipeWrapper = wineItem.querySelector('.swipe-wrapper');
+                const archiveAction = swipeWrapper.querySelector('.archive-action');
+                const archiveText = archiveAction.querySelector('.archive-text');
+                
+                archiveText.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <div class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+                        <span>Archiving...</span>
+                    </div>
+                `;
+                
+                // Get current wine data from the DOM to send all required fields
+                const wineName = wineItem.querySelector('h2').textContent.trim();
+                const wineYear = parseInt(wineItem.dataset.year);
+                const wineQuantity = parseInt(wineItem.querySelector(`#quantity-${wineId}`).textContent);
+                const wineKind = wineItem.dataset.kind;
+                const wineWinery = wineItem.dataset.winery || null;
+                const wineGrape = wineItem.dataset.grape || null;
+                const winePrice = wineItem.dataset.price ? parseFloat(wineItem.dataset.price) : null;
+                const wineType = wineItem.dataset.type || 'Standard';
+                const wineRegion = wineItem.dataset.region || null;
+                const wineCountry = wineItem.dataset.country || null;
+                
+                // Validate required fields
+                if (!wineName || !wineYear || isNaN(wineQuantity) || !wineKind) {
+                    throw new Error(`Missing required fields: Name=${wineName}, Year=${wineYear}, Quantity=${wineQuantity}, Kind=${wineKind}`);
+                }
+                
+                // Get comment from view mode if available
+                let wineComment = null;
+                const viewModeContainer = wineItem.querySelector('.view-mode');
+                if (viewModeContainer) {
+                    const commentDiv = Array.from(viewModeContainer.querySelectorAll('div')).find(div => {
+                        const label = div.querySelector('span.font-medium');
+                        return label && label.textContent.trim() === 'Comment';
+                    });
+                    if (commentDiv) {
+                        const commentSpan = commentDiv.querySelector('span.text-gray-300');
+                        if (commentSpan && commentSpan.textContent !== '-') {
+                            wineComment = commentSpan.textContent;
+                        }
+                    }
+                }
+                
+                // Map Type values to valid options before sending
+                let validType = wineType || 'Standard';
+                // Map Champagne to Sparkling since they're the same category
+                if (validType === 'Champagne') {
+                    validType = 'Sparkling';
+                }
+                
+                // Prepare the data to send
+                const wineData = {
+                    Name: wineName,
+                    Year: wineYear,
+                    Quantity: wineQuantity,
+                    Kind: wineKind,
+                    Winery: wineWinery || '',
+                    Grape: wineGrape || '',
+                    Price: winePrice,
+                    Type: validType,
+                    Region: wineRegion || '',
+                    Country: wineCountry || '',
+                    Storage: 'Archive',
+                    Comment: wineComment || ''
+                };
+                
+                const response = await fetch(`/wines/${wineId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(wineData)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('Server response:', response.status, errorText);
+                    throw new Error(`Failed to archive wine: ${response.status} - ${errorText}`);
+                }
+
+                const updatedWine = await response.json();
+                
+                // Update all DOM elements quickly in parallel
+                wineItem.dataset.storage = 'Archive';
+                
+                // Update the kind badge
+                const kindBadge = wineItem.querySelector('.inline-flex');
+                if (kindBadge) {
+                    kindBadge.textContent = 'Archive';
+                    kindBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-900/50 text-blue-200';
+                }
+                
+                // Update storage in view mode
+                const storageSpan = wineItem.querySelector('.view-mode span.font-medium + span.text-gray-300');
+                const storageViewField = Array.from(wineItem.querySelectorAll('.view-mode div')).find(div => {
+                    const label = div.querySelector('span.font-medium');
+                    return label && label.textContent.trim() === 'Storage';
+                });
+                if (storageViewField) {
+                    const valueSpan = storageViewField.querySelector('span.text-gray-300');
+                    if (valueSpan) valueSpan.textContent = 'Archive';
+                }
+                
+                // Update storage select in edit mode
+                const storageSelect = wineItem.querySelector('.edit-mode select[name="Storage"]');
+                if (storageSelect) storageSelect.value = 'Archive';
+                
+                // Show success animation and immediately reset for faster UX
+                archiveAction.style.backgroundColor = '#059669';
+                archiveText.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Archived!</span>
+                    </div>
+                `;
+                
+                // Add haptic feedback for success
+                if (navigator.vibrate && window.innerWidth < 768) {
+                    navigator.vibrate([50, 50, 50]);
+                }
+                
+                // Reset quickly for smoother experience
+                setTimeout(() => {
+                    resetSwipePosition(true);
+                    
+                    // Re-run any active filters to potentially hide archived items
+                    if (typeof handleDesktopFilter === 'function') handleDesktopFilter();
+                    if (typeof handleFilter === 'function') handleFilter();
+                }, 600);
+                
+            } catch (error) {
+                console.error('Error archiving wine:', error);
+                
+                // Show error state
+                const swipeWrapper = wineItem.querySelector('.swipe-wrapper');
+                const archiveAction = swipeWrapper.querySelector('.archive-action');
+                const archiveText = archiveAction.querySelector('.archive-text');
+                
+                archiveAction.style.backgroundColor = '#dc2626'; // red-600
+                archiveText.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        <span>Error</span>
+                    </div>
+                `;
+                
+                // Reset quickly after error too
+                setTimeout(() => {
+                    resetSwipePosition(true);
+                }, 800);
+            }
+        }
+
         // Add this at the beginning of your script section
         function toggleWineDetails(element) {
             const details = element.nextElementSibling;
-            const arrow = element.querySelector('.arrow-icon');
+            const arrow = element.querySelector('svg');
             const filterButton = document.getElementById('filterButton');
             const filterIcon = document.getElementById('filterIcon');
             const editIcon = document.getElementById('editIcon');
             const addWineButton = document.getElementById('addWineButton');
+            
+            // Add haptic feedback for mobile
+            if (navigator.vibrate && window.innerWidth < 768) {
+                navigator.vibrate(50);
+            }
             
             // Close any other open wine items first
             const allWineItems = document.querySelectorAll('.wine-item');
@@ -1193,13 +1946,23 @@
             });
             
             if (details.classList.contains('hidden')) {
-                // Show details
+                // Show details with enhanced animation
                 details.classList.remove('hidden');
-                // Give extra space for potential edit mode
-                details.style.maxHeight = (details.scrollHeight + 200) + 'px';
-                details.style.opacity = '1';
-                details.style.transform = 'translateY(0)';
-                if (arrow) arrow.style.transform = 'rotate(180deg)';
+                details.classList.add('expanding');
+                
+                // Animate expansion with spring effect
+                setTimeout(() => {
+                    details.style.maxHeight = (details.scrollHeight + 200) + 'px';
+                    details.style.opacity = '1';
+                    details.style.transform = 'translateY(0) scale(1)';
+                }, 10);
+                
+                if (arrow) {
+                    arrow.style.transform = 'rotate(180deg) scale(1.1)';
+                    setTimeout(() => {
+                        arrow.style.transform = 'rotate(180deg) scale(1)';
+                    }, 200);
+                }
                 
                 // Set up mobile buttons
                 if (window.innerWidth < 768) { // Only on mobile
@@ -1222,13 +1985,20 @@
                 }
             } else {
                 // Hide details with smooth animation
+                details.classList.remove('expanding');
                 details.style.maxHeight = '0';
                 details.style.opacity = '0';
-                details.style.transform = 'translateY(-10px)';
+                details.style.transform = 'translateY(-10px) scale(0.95)';
                 details.style.paddingTop = '0';
                 details.style.paddingBottom = '0';
                 details.style.marginTop = '0';
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
+                
+                if (arrow) {
+                    arrow.style.transform = 'rotate(0deg) scale(1.1)';
+                    setTimeout(() => {
+                        arrow.style.transform = 'rotate(0deg) scale(1)';
+                    }, 200);
+                }
                 
                 // Reset buttons
                 if (window.innerWidth < 768) {
@@ -1293,6 +2063,12 @@
             addFilterListeners();
             updateActiveFiltersSummary();
             
+            // Initialize swipe to archive functionality
+            initializeSwipeToArchive();
+            
+            // Check swipe hint visibility
+            checkSwipeHintVisibility();
+            
             // Initialize sort direction options based on current values
             updateSortDirectionOptions();
             updateMobileSortDirectionOptions();
@@ -1338,11 +2114,21 @@
             const formData = new FormData(form);
             const queryString = new URLSearchParams(formData).toString();
             
-            // Show loading state
+            // Show enhanced loading state
             const wineList = document.getElementById('mobileWineList');
             if (!wineList) return;
             
-            wineList.innerHTML = '<div class="text-center py-8"><div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto"></div></div>';
+            wineList.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="relative">
+                        <div class="animate-spin rounded-full h-12 w-12 border-4 border-[#722F37]/20 border-t-[#722F37] mx-auto"></div>
+                        <div class="absolute inset-0 animate-pulse">
+                            <div class="rounded-full h-12 w-12 bg-[#722F37]/10 mx-auto"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mt-4 animate-pulse">Filtering wines...</p>
+                </div>
+            `;
             
             // For client-side filtering and sorting (mobile)
             const mobileWineItems = Array.from(document.querySelectorAll('#mobileWineList .wine-item'));
@@ -1385,6 +2171,8 @@
                         wineList.innerHTML = wineListContent.innerHTML;
                         // Reinitialize animations for new content
                         initializeAnimations();
+                        // Reinitialize swipe functionality for new content
+                        initializeSwipeToArchive();
                     }
                 })
                 .catch(error => {
@@ -1497,6 +2285,23 @@
             const mobileQuantityElement = document.querySelector(`#mobileWineList #quantity-${wineId}`);
             const currentQuantity = parseInt(desktopQuantityElement.textContent);
             const newQuantity = Math.max(0, currentQuantity + change);
+            
+            // Add haptic feedback for mobile
+            if (navigator.vibrate && window.innerWidth < 768) {
+                navigator.vibrate(30);
+            }
+            
+            // Add visual feedback animation
+            const quantityElements = [desktopQuantityElement, mobileQuantityElement].filter(el => el);
+            quantityElements.forEach(el => {
+                el.style.transform = 'scale(1.2)';
+                el.style.color = change > 0 ? '#10B981' : '#EF4444';
+                setTimeout(() => {
+                    el.style.transform = 'scale(1)';
+                    el.style.color = '';
+                }, 200);
+            });
+            
             if (newQuantity === 0) {
                 showZeroQuantityModal(wineId, newQuantity);
                 return;
@@ -2127,6 +2932,11 @@
             const collapseButton = document.getElementById('collapseButton');
             const filterInputs = document.querySelectorAll('.filter-input');
             
+            // Add haptic feedback
+            if (navigator.vibrate && window.innerWidth < 768) {
+                navigator.vibrate(50);
+            }
+            
             // Reset collapse state
             isCollapsed = false;
             filterContent.style.maxHeight = filterContent.scrollHeight + 'px';
@@ -2134,12 +2944,15 @@
             filterContent.style.overflow = 'hidden';
             collapseButton.style.transform = 'rotate(0deg)';
             
-            // Animate inputs line by line (2 at a time)
+            // Animate inputs with staggered effect
             filterInputs.forEach((input, index) => {
+                input.style.opacity = '0';
+                input.style.transform = 'translateY(20px) scale(0.9)';
                 setTimeout(() => {
                     input.style.opacity = '1';
-                    input.style.transform = 'translateY(0)';
-                }, 20 * Math.floor(index / 2)); // Show 2 inputs at a time
+                    input.style.transform = 'translateY(0) scale(1)';
+                    input.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                }, 50 + (index * 30)); // Staggered animation
             });
             
             // Reset transform to bottom position
@@ -2152,19 +2965,22 @@
             modal.style.left = `${buttonRect.left}px`;
             modal.style.bottom = `${window.innerHeight - buttonRect.bottom}px`;
             
-            // Transform the filter button into the modal
-            filterButton.style.transform = 'scale(0)';
+            // Transform the filter button into the modal with bounce effect
+            filterButton.style.transform = 'scale(0) rotate(180deg)';
             filterButton.style.opacity = '0';
             filterButton.style.pointerEvents = 'none';
+            filterButton.style.transition = 'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
             
-            // Hide add wine button
-            addWineButton.style.transform = 'translateX(100%)';
+            // Hide add wine button with slide animation
+            addWineButton.style.transform = 'translateX(100%) scale(0.8)';
             addWineButton.style.opacity = '0';
             addWineButton.style.pointerEvents = 'none';
+            addWineButton.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
             
-            // Show modal with animation
+            // Show modal with spring animation
             modal.classList.remove('scale-0', 'opacity-0');
             modal.classList.add('scale-100', 'opacity-100');
+            modal.style.transition = 'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
 
             // Initialize drag functionality
             initDrag();
@@ -2273,6 +3089,11 @@
             const createContent = document.getElementById('createContent');
             const createInputs = document.querySelectorAll('.create-input');
             
+            // Add haptic feedback
+            if (navigator.vibrate && window.innerWidth < 768) {
+                navigator.vibrate(50);
+            }
+            
             // Reset transform to bottom position
             currentTranslateY = SNAP_POSITIONS.BOTTOM;
             if (createPanel) {
@@ -2297,12 +3118,15 @@
             modal.classList.remove('scale-0', 'opacity-0');
             modal.classList.add('scale-100', 'opacity-100');
 
-            // Animate inputs line by line (2 at a time)
+            // Animate inputs with staggered effect
             createInputs.forEach((input, index) => {
+                input.style.opacity = '0';
+                input.style.transform = 'translateY(20px) scale(0.9)';
                 setTimeout(() => {
                     input.style.opacity = '1';
-                    input.style.transform = 'translateY(0)';
-                }, 20 * Math.floor(index / 2)); // Show 2 inputs at a time
+                    input.style.transform = 'translateY(0) scale(1)';
+                    input.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                }, 50 + (index * 30)); // Staggered animation
             });
 
             // Add click outside listener
@@ -2973,6 +3797,30 @@
 
         function hideComingSoonPopup() {
             document.getElementById('comingSoonModal').classList.add('hidden');
+        }
+
+        // Swipe hint functions
+        function hideSwipeHint() {
+            const swipeHint = document.getElementById('swipeHint');
+            if (swipeHint) {
+                swipeHint.style.transform = 'translateX(-100%)';
+                swipeHint.style.opacity = '0';
+                setTimeout(() => {
+                    swipeHint.style.display = 'none';
+                }, 300);
+                
+                // Remember user preference
+                localStorage.setItem('swipeHintHidden', 'true');
+            }
+        }
+
+        function checkSwipeHintVisibility() {
+            const swipeHint = document.getElementById('swipeHint');
+            const isHidden = localStorage.getItem('swipeHintHidden') === 'true';
+            
+            if (swipeHint && isHidden) {
+                swipeHint.style.display = 'none';
+            }
         }
     </script>
     @endpush
